@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtc3eseqv3ej8" path="res://creature.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://c05erk7t43k0a" path="res://cherry.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry.png" id="3_h2yge"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5sx2"]
@@ -27,6 +28,7 @@ shape = SubResource("CircleShape2D_w5sx2")
 
 [node name="Cherry" type="Area2D" parent="." unique_id=1615509349]
 position = Vector2(890, 155)
+script = ExtResource("3_1bvp3")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Cherry" unique_id=1400088444]

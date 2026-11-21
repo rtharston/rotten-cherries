@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
+@onready var cherry = $"../Cherry"
 
 
 func _physics_process(delta: float) -> void:
@@ -12,12 +13,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-
-
-func _on_cherry_body_entered(body: Node2D) -> void:
-	var cherry = get_parent().get_node("Cherry")
-	#var newcherry = cherry.duplicate()
+func _on_cherry_body_entered(body: Node2D) -> void:	
+	# set up the new cherry
+	# pick the type
+	# TODO: put this somewhere else
+	cherry.set_is_good()
 	
-	#cherry.queue_free()
+	# position
 	cherry.position = Vector2(randi_range(10,1000), randi_range(10,600))
-	#get_parent().add_child(newcherry)
