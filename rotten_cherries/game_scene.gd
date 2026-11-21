@@ -1,0 +1,56 @@
+extends Node2D
+
+@onready var score_label = $"Score"
+@onready var health_label = $"Health"
+
+@onready var creature = $"Creature"
+@onready var cherry = $"Cherry"
+
+@export var chance_of_good = 7
+
+signal health_changed(new_health)
+signal score_changed(new_score)
+
+var health = 5:
+	set(value):
+		if health == value:
+			return
+		health = value
+		health_changed.emit(health)
+		update_health_label(health)
+		if health == 0:
+			creature.queue_free()
+			# TODO: add an end screen and way to start over
+
+var score = 0:
+	set(value):
+		if score == value:
+			return
+		score = value
+		score_changed.emit(score)
+		update_score_label(score)
+
+func update_score_label(new_value: int) -> void:
+	score_label.text = "Score: %d" % new_value
+	
+func update_health_label(new_value: int) -> void:
+	health_label.text = "Health: %d" % new_value
+	
+func _ready() -> void:
+	update_score_label(score)
+	update_health_label(health)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func hit_cherry() -> void:
+	if cherry.is_good:
+		score += 1
+	else:
+		health -= 1
+	
+	# set up the new cherry
+	var new_is_good = randi_range(0, 10) < chance_of_good
+	cherry.set_is_good(new_is_good)
+	cherry.randomize_position()
