@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bcdj7a3ou4tjp"]
+
+[ext_resource type="Script" uid="uid://dtc3eseqv3ej8" path="res://creature.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry.png" id="3_h2yge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w5sx2"]
+radius = 42.0119
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5sx2"]
+size = Vector2(43, 43)
+
+[node name="Node2D" type="Node2D" unique_id=1322532314]
+
+[node name="Creature" type="CharacterBody2D" parent="." unique_id=293587093]
+position = Vector2(172, 511)
+script = ExtResource("1_0xm2m")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Creature" unique_id=144211029]
+position = Vector2(-0.49999845, -2.4318695e-05)
+scale = Vector2(0.19036695, 0.19266056)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Creature" unique_id=1191608187]
+shape = SubResource("CircleShape2D_w5sx2")
+
+[node name="Cherry" type="Area2D" parent="." unique_id=1615509349]
+position = Vector2(890, 155)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Cherry" unique_id=1400088444]
+position = Vector2(0.5000088, 0.4999957)
+scale = Vector2(0.12647098, 0.12647058)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cherry" unique_id=1375489855]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_w5sx2")
+
+[connection signal="body_entered" from="Cherry" to="Creature" method="_on_cherry_body_entered"]
