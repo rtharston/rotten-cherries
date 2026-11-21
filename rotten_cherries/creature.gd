@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 @onready var cherry = $"../Cherry"
+@onready var screen_size := get_viewport_rect().size
 
 
 func _physics_process(delta: float) -> void:
@@ -12,6 +13,7 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * SPEED
 
 	move_and_slide()
+	position = position.clamp(Vector2.ZERO, screen_size)
 
 func _on_cherry_body_entered(body: Node2D) -> void:	
 	# set up the new cherry
