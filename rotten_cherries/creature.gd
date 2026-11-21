@@ -21,5 +21,4 @@ func _on_cherry_body_entered(body: Node2D) -> void:
 	# TODO: put this somewhere else
 	cherry.set_is_good()
 	
-	# position
-	cherry.position = Vector2(randi_range(10,1000), randi_range(10,600))
+	cherry.position = screen_size * Vector2(randf(), randf())
