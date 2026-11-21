@@ -1,4 +1,4 @@
-extends Node2D
+extends CanvasLayer
 
 @onready var score_label = $"Score"
 @onready var health_label = $"Health"
