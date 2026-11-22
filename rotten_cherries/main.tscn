@@ -5,12 +5,18 @@
 [ext_resource type="Script" uid="uid://cb4osm8kkw3fp" path="res://game_scene.gd" id="1_lquwl"]
 [ext_resource type="Script" uid="uid://c05erk7t43k0a" path="res://cherry.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry.png" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://b7n18uxucs3mc" path="res://fireball.gd" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball.png" id="7_5vw27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5sx2"]
 radius = 42.0119
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w5sx2"]
-size = Vector2(43, 43)
+size = Vector2(39, 38)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w5sx2"]
+radius = 14.5
+height = 65.0
 
 [node name="Node2D" type="Node2D" unique_id=1322532314]
 
@@ -38,7 +44,7 @@ texture = ExtResource("1_ig7tw")
 shape = SubResource("CircleShape2D_w5sx2")
 
 [node name="Cherry" type="Area2D" parent="GameScene" unique_id=1615509349]
-position = Vector2(890, 155)
+position = Vector2(890, 152)
 script = ExtResource("3_1bvp3")
 metadata/_edit_group_ = true
 
@@ -48,8 +54,23 @@ scale = Vector2(0.12647098, 0.12647058)
 texture = ExtResource("3_h2yge")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GameScene/Cherry" unique_id=1375489855]
-position = Vector2(0.5, 0.5)
+position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_w5sx2")
+
+[node name="Fireball" type="Area2D" parent="GameScene" unique_id=1646724378]
+position = Vector2(-72, 312)
+script = ExtResource("6_272bh")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="GameScene/Fireball" unique_id=1582244553]
+position = Vector2(0.5000088, 0.4999957)
+scale = Vector2(0.12647098, 0.12647058)
+texture = ExtResource("7_5vw27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameScene/Fireball" unique_id=2054328133]
+position = Vector2(-0.5, 0.5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_w5sx2")
 
 [node name="Score" type="Label" parent="GameScene" unique_id=531124968]
 offset_left = 30.0
@@ -65,4 +86,5 @@ offset_right = 68.0
 offset_bottom = 93.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
+[connection signal="area_entered" from="GameScene/Cherry" to="GameScene/Fireball" method="_on_cherry_area_entered"]
 [connection signal="body_entered" from="GameScene/Cherry" to="GameScene/Creature" method="_on_cherry_body_entered"]

@@ -5,6 +5,7 @@ extends CanvasLayer
 
 @onready var creature = $"Creature"
 @onready var cherry = $"Cherry"
+@onready var fireball = $"Fireball"
 
 @export var chance_of_good = 7
 
@@ -49,7 +50,13 @@ func hit_cherry() -> void:
 		score += 1
 	else:
 		health -= 1
-	
+
+	recreate_cherry()
+
+func shot_cherry() -> void:
+	recreate_cherry()
+
+func recreate_cherry() -> void:
 	# set up the new cherry
 	var new_is_good = randi_range(0, 10) < chance_of_good
 	cherry.set_is_good(new_is_good)
