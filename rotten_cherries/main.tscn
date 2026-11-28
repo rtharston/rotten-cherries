@@ -86,5 +86,22 @@ offset_right = 68.0
 offset_bottom = 93.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
+[node name="VirtualJoystick" type="VirtualJoystick" parent="GameScene" unique_id=1185710052]
+offset_left = 61.0
+offset_top = 555.0
+offset_right = 101.0
+offset_bottom = 595.0
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="FireButton" type="TouchScreenButton" parent="GameScene" unique_id=1022289784]
+position = Vector2(991, 547)
+scale = Vector2(0.12730627, 0.16442953)
+texture_normal = ExtResource("7_5vw27")
+action = "fire"
+visibility_mode = 1
+
 [connection signal="area_entered" from="GameScene/Cherry" to="GameScene/Fireball" method="_on_cherry_area_entered"]
 [connection signal="body_entered" from="GameScene/Cherry" to="GameScene/Creature" method="_on_cherry_body_entered"]
