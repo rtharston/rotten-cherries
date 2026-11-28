@@ -9,6 +9,9 @@ const SPEED = 300.0
 var facing_direction: Vector2 = Vector2.RIGHT
 
 func _physics_process(delta: float) -> void:
+	if game_scene.health <= 0:
+		return
+	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_vector("left", "right", "up", "down")

@@ -25,5 +25,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_cherry_area_entered(body: Node2D) -> void:	
 	game_scene.shot_cherry()
-	position = Vector2(-100, -100)
+	position = game_scene.OFF_SCENE_POSITION
 	direction = Vector2.ZERO
