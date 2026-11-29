@@ -3,6 +3,8 @@ extends CanvasLayer
 @onready var score_label = $"Score"
 @onready var health_label = $"Health"
 
+@onready var restart_button = $"RestartButton"
+
 @onready var creature = $"Creature"
 @onready var cherry = $"Cherry"
 @onready var fireball = $"Fireball"
@@ -29,6 +31,7 @@ var health = DEFAULT_HEALTH:
 		update_health_label(health)
 		if health == 0:
 			creature.position = OFF_SCENE_POSITION
+			restart_button.visible = true
 			#cherry.position = OFF_SCENE_POSITION * 10
 			#creature.queue_free()
 			# TODO: add an end screen and way to start over
@@ -78,6 +81,7 @@ func recreate_cherry() -> void:
 		cherry.randomize_position()
 
 func restart() -> void:
+	restart_button.visible = false
 	health = DEFAULT_HEALTH
 	score = 0
 	creature.position = CREATURE_START_POSITION

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry.png" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://b7n18uxucs3mc" path="res://fireball.gd" id="6_272bh"]
 [ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball.png" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://restart.png" id="8_5vw27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5sx2"]
 radius = 42.0119
@@ -102,6 +103,11 @@ scale = Vector2(0.12730627, 0.16442953)
 texture_normal = ExtResource("7_5vw27")
 action = "fire"
 visibility_mode = 1
+
+[node name="RestartButton" type="TouchScreenButton" parent="GameScene" unique_id=1577063735]
+position = Vector2(16, 107)
+scale = Vector2(0.06714628, 0.06666666)
+texture_normal = ExtResource("8_5vw27")
 
 [connection signal="area_entered" from="GameScene/Cherry" to="GameScene/Fireball" method="_on_cherry_area_entered"]
 [connection signal="body_entered" from="GameScene/Cherry" to="GameScene/Creature" method="_on_cherry_body_entered"]
