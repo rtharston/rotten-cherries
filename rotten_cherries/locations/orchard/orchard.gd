@@ -6,29 +6,31 @@ extends Node2D
 
 signal item_collected(points: int, damage: int)
 
-@export var good_cherries_out_of_10 = 7
+const Collectible = preload("res://collectibles/collectible.gd")
 
-# Every cherry inside the Cherries node works, however many there are.
-@onready var cherries = $Cherries
+# Every collectible inside the Collectibles node works, however many there are.
+@onready var collectibles = $Collectibles
 
 func _ready() -> void:
-	for cherry in cherries.get_children():
-		# bind() adds the cherry as the last argument, so we know which one it was.
-		cherry.collected.connect(_on_cherry_collected.bind(cherry))
-		cherry.hit_by_fireball.connect(respawn_cherry.bind(cherry))
-		respawn_cherry(cherry)
+	for collectible in collectibles.get_children():
+		# bind() adds the collectible as the last argument, so we know which one it was.
+		collectible.collected.connect(_on_collectible_collected.bind(collectible))
+		collectible.hit_by_fireball.connect(respawn_collectible.bind(collectible))
+		respawn_collectible(collectible)
 
 func get_start_position() -> Vector2:
 	return $StartPosition.position
 
 func hide_collectibles() -> void:
-	cherries.hide()
+	collectibles.hide()
 
-# Turn a cherry into a "new" one: good or rotten, somewhere else on screen.
-func respawn_cherry(cherry) -> void:
-	cherry.set_is_good(randi_range(1, 10) <= good_cherries_out_of_10)
-	cherry.randomize_position()
+# Turn a collectible into a "new" one: a random type, somewhere else on screen.
+func respawn_collectible(collectible) -> void:
+	# For now every location uses the same odds, from the weights in
+	# collectible.gd. A location can pick its own types here later.
+	collectible.set_type(Collectible.random_type())
+	collectible.randomize_position()
 
-func _on_cherry_collected(points: int, damage: int, cherry) -> void:
+func _on_collectible_collected(points: int, damage: int, collectible) -> void:
 	item_collected.emit(points, damage)
-	respawn_cherry(cherry)
+	respawn_collectible(collectible)

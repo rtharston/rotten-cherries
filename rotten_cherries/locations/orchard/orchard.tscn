@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj2cl5heq45ah"]
 
-[ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://cherry/cherry.tscn" id="cherry_scene"]
+[ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://collectibles/collectible.tscn" id="collectible_scene"]
 [ext_resource type="Script" uid="uid://fokdaby6ahp3" path="res://locations/orchard/orchard.gd" id="orchard_script"]
 
 [node name="Orchard" type="Node2D" unique_id=1675442152]
@@ -19,7 +19,7 @@ grow_vertical = 2
 [node name="StartPosition" type="Marker2D" parent="." unique_id=64513081]
 position = Vector2(200, 200)
 
-[node name="Cherries" type="Node2D" parent="." unique_id=592385603]
+[node name="Collectibles" type="Node2D" parent="." unique_id=592385603]
 
-[node name="Cherry" parent="Cherries" unique_id=1153996403 instance=ExtResource("cherry_scene")]
+[node name="Collectible" parent="Collectibles" unique_id=1153996403 instance=ExtResource("collectible_scene")]
 position = Vector2(890, 152)

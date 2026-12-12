@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7vgqom2xx6ar"
-path="res://.godot/imported/cherry.png-1f44cc22d347b1a758c0ae7198937f1a.ctex"
+uid="uid://d4ax34xh0emw7"
+path="res://.godot/imported/acorn.png-fe941d930babb071d3f27e688c740e43.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cherry/cherry.png"
-dest_files=["res://.godot/imported/cherry.png-1f44cc22d347b1a758c0ae7198937f1a.ctex"]
+source_file="res://collectibles/art/acorn.png"
+dest_files=["res://.godot/imported/acorn.png-fe941d930babb071d3f27e688c740e43.ctex"]
 
 [params]
 
