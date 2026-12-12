@@ -38,11 +38,3 @@ func take_damage(amount: int) -> void:
 		# Deferred because Godot can't change collisions in the middle of one.
 		$CollisionShape2D.set_deferred("disabled", true)
 		died.emit()
-
-# Bring the creature back with full health.
-func reset(start_position: Vector2) -> void:
-	position = start_position
-	health = MAX_HEALTH
-	health_changed.emit(health)
-	show()
-	$CollisionShape2D.set_deferred("disabled", false)

@@ -1,28 +1,6 @@
 [gd_scene format=3 uid="uid://bcdj7a3ou4tjp"]
 
-[ext_resource type="Script" uid="uid://cb4osm8kkw3fp" path="res://game_scene.gd" id="1_lquwl"]
-[ext_resource type="PackedScene" uid="uid://ngiy7er54xav" path="res://creature/creature.tscn" id="creature_scene"]
-[ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://cherry/cherry.tscn" id="cherry_scene"]
-[ext_resource type="PackedScene" uid="uid://ctrf2addfkp76" path="res://ui/hud.tscn" id="hud_scene"]
+[ext_resource type="Script" uid="uid://b4gfeq6yfvplf" path="res://main.gd" id="main_script"]
 
-[node name="Node2D" type="Node2D" unique_id=1322532314]
-
-[node name="GameScene" type="CanvasLayer" parent="." unique_id=1802247670]
-script = ExtResource("1_lquwl")
-
-[node name="ColorRect" type="ColorRect" parent="GameScene" unique_id=1717701186]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Creature" parent="GameScene" unique_id=293587093 instance=ExtResource("creature_scene")]
-position = Vector2(172, 511)
-
-[node name="Cherry" parent="GameScene" unique_id=1615509349 instance=ExtResource("cherry_scene")]
-position = Vector2(890, 152)
-
-[node name="Fireballs" type="Node2D" parent="GameScene" unique_id=1646724378]
-
-[node name="HUD" parent="GameScene" instance=ExtResource("hud_scene")]
+[node name="Main" type="Node" unique_id=1322532314]
+script = ExtResource("main_script")

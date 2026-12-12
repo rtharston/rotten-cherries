@@ -3,6 +3,20 @@ extends CanvasLayer
 @onready var score_label = $Score
 @onready var health_label = $Health
 @onready var restart_button = $RestartButton
+@onready var joystick = $VirtualJoystick
+
+var joystick_in_use: bool = false
+
+func _ready() -> void:
+	joystick.pressed.connect(_on_joystick_pressed)
+	joystick.released.connect(_on_joystick_released)
+
+# If the HUD goes away while a finger is on the joystick, let go of its
+# direction. Otherwise the next game would think it's still being held.
+func _exit_tree() -> void:
+	if joystick_in_use:
+		for action in ["left", "right", "up", "down"]:
+			Input.action_release(action)
 
 func set_score(new_score: int) -> void:
 	score_label.text = "Score: %d" % new_score
@@ -13,5 +27,8 @@ func set_health(new_health: int) -> void:
 func show_restart_button() -> void:
 	restart_button.show()
 
-func hide_restart_button() -> void:
-	restart_button.hide()
+func _on_joystick_pressed() -> void:
+	joystick_in_use = true
+
+func _on_joystick_released(_input_vector: Vector2) -> void:
+	joystick_in_use = false
