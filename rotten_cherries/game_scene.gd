@@ -51,6 +51,10 @@ func update_health_label(new_value: int) -> void:
 	health_label.text = "Health: %d" % new_value
 	
 func _ready() -> void:
+	# Cherry, Creature and Fireball are separate scenes, so connect them here.
+	cherry.body_entered.connect(creature._on_cherry_body_entered)
+	cherry.area_entered.connect(fireball._on_cherry_area_entered)
+
 	restart()
 	update_score_label(score)
 	update_health_label(health)

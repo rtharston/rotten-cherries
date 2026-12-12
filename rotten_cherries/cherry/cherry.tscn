@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cm44i8tgnaryk"]
+
+[ext_resource type="Script" uid="uid://c05erk7t43k0a" path="res://cherry/cherry.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry/cherry.png" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5sx2"]
+size = Vector2(39, 38)
+
+[node name="Cherry" type="Area2D" unique_id=1615509349]
+script = ExtResource("3_1bvp3")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1400088444]
+position = Vector2(0.5000088, 0.4999957)
+scale = Vector2(0.12647098, 0.12647058)
+texture = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375489855]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_w5sx2")
