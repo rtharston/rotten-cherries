@@ -51,9 +51,8 @@ func update_health_label(new_value: int) -> void:
 	health_label.text = "Health: %d" % new_value
 	
 func _ready() -> void:
-	# Cherry, Creature and Fireball are separate scenes, so connect them here.
-	cherry.body_entered.connect(creature._on_cherry_body_entered)
-	cherry.area_entered.connect(fireball._on_cherry_area_entered)
+	cherry.body_entered.connect(hit_cherry)
+	cherry.area_entered.connect(shot_cherry)
 
 	restart()
 	update_score_label(score)
@@ -64,7 +63,7 @@ func _process(delta: float) -> void:
 	if health <= 0 and Input.is_action_just_pressed("restart"):
 		restart()
 
-func hit_cherry() -> void:
+func hit_cherry(_body: Node2D) -> void:
 	if cherry.is_good:
 		score += 1
 	else:
@@ -72,7 +71,9 @@ func hit_cherry() -> void:
 
 	recreate_cherry()
 
-func shot_cherry() -> void:
+func shot_cherry(_area: Area2D) -> void:
+	fireball.position = OFF_SCENE_POSITION
+	fireball.direction = Vector2.ZERO
 	recreate_cherry()
 
 func recreate_cherry() -> void:

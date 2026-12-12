@@ -26,10 +26,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("fire"):
 		fire()
 
-func _on_cherry_body_entered(body: Node2D) -> void:	
-	game_scene.hit_cherry()
-
 func fire() -> void:
-	fireball.fired = true
 	fireball.direction = facing_direction
 	fireball.position = position
