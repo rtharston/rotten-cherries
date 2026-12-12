@@ -38,6 +38,12 @@ func _process(_delta: float) -> void:
 	if creature.health == 0 and Input.is_action_just_pressed("restart"):
 		restart_requested.emit()
 
+# The pause menu listens for the same key to resume, because this script is
+# frozen while the game is paused.
+func _unhandled_input(event: InputEvent) -> void:
+	if creature.health > 0 and event.is_action_pressed("pause"):
+		pause()
+
 # Pausing freezes everything except nodes whose Process Mode says otherwise,
 # like the pause menu.
 func pause() -> void:

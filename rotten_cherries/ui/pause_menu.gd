@@ -9,3 +9,10 @@ signal restart_pressed
 func _ready() -> void:
 	$Center/Items/ResumeButton.pressed.connect(resume_pressed.emit)
 	$Center/Items/RestartButton.pressed.connect(restart_pressed.emit)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		# Mark the key press as used, so the game doesn't see it too and
+		# pause again straight away.
+		get_viewport().set_input_as_handled()
+		resume_pressed.emit()
