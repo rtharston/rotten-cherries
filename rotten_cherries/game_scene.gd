@@ -3,30 +3,25 @@ extends CanvasLayer
 const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
 const CREATURE_START_POSITION = Vector2(200, 200)
 
-signal score_changed(new_score)
+signal score_changed(new_score: int)
 
 @export var chance_of_good = 7
 
-@onready var score_label = $"Score"
-@onready var health_label = $"Health"
-@onready var restart_button = $"RestartButton"
-
 @onready var creature = $"Creature"
 @onready var fireballs = $"Fireballs"
+@onready var hud = $"HUD"
 
 # Every cherry in the scene. cherry.tscn puts itself in the "cherries" group.
 @onready var cherries = get_tree().get_nodes_in_group("cherries")
 
 var score = 0:
 	set(value):
-		if score == value:
-			return
 		score = value
 		score_changed.emit(score)
-		update_score_label(score)
 
 func _ready() -> void:
-	creature.health_changed.connect(update_health_label)
+	score_changed.connect(hud.set_score)
+	creature.health_changed.connect(hud.set_health)
 	creature.died.connect(_on_creature_died)
 	creature.fire_requested.connect(_on_creature_fire_requested)
 
@@ -36,20 +31,13 @@ func _ready() -> void:
 		cherry.shot.connect(place_cherry.bind(cherry))
 
 	restart()
-	update_score_label(score)
 
 func _process(_delta: float) -> void:
 	if creature.health == 0 and Input.is_action_just_pressed("restart"):
 		restart()
 
-func update_score_label(new_value: int) -> void:
-	score_label.text = "Score: %d" % new_value
-
-func update_health_label(new_value: int) -> void:
-	health_label.text = "Health: %d" % new_value
-
 func restart() -> void:
-	restart_button.visible = false
+	hud.hide_restart_button()
 	score = 0
 	creature.reset(CREATURE_START_POSITION)
 	for cherry in cherries:
@@ -82,7 +70,7 @@ func _on_creature_fire_requested(from_position: Vector2, direction: Vector2) -> 
 
 func _on_creature_died() -> void:
 	# TODO: add an end screen
-	restart_button.visible = true
+	hud.show_restart_button()
 	clear_fireballs()
 	for cherry in cherries:
 		cherry.hide()
