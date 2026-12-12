@@ -17,7 +17,7 @@ signal score_changed(new_score)
 const CREATURE_START_POSITION = Vector2(200, 200)
 const OFF_SCENE_POSITION = Vector2(-100, -100)
 
-const DEFAULT_HEALTH = 8
+const DEFAULT_HEALTH = 10
 
 var health = DEFAULT_HEALTH:
 	set(value):
