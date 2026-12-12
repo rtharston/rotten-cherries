@@ -6,6 +6,7 @@ signal pause_pressed
 @onready var health_label = $Health
 @onready var pause_button = $PauseButton
 @onready var touch_controls = $TouchControls
+@onready var fire_button = $TouchControls/BottomRight/FireButton
 @onready var joystick = $TouchControls/VirtualJoystick
 
 var joystick_in_use: bool = false
@@ -30,6 +31,11 @@ func set_score(new_score: int) -> void:
 
 func set_health(new_health: int) -> void:
 	health_label.text = "Health: %d" % new_health
+
+# This only changes how the button looks. The game decides whether a shot is
+# allowed, so the keyboard follows the same rule.
+func set_fire_button_enabled(enabled: bool) -> void:
+	fire_button.modulate.a = 1.0 if enabled else 0.3
 
 func _on_joystick_pressed() -> void:
 	joystick_in_use = true

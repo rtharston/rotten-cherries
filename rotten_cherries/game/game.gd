@@ -19,6 +19,12 @@ var score = 0:
 		score = value
 		score_changed.emit(score)
 
+# How many fireballs are flying right now.
+var active_fireballs: int = 0:
+	set(value):
+		active_fireballs = value
+		hud.set_fire_button_enabled(can_fire())
+
 func _ready() -> void:
 	score_changed.connect(hud.set_score)
 	creature.health_changed.connect(hud.set_health)
@@ -54,6 +60,9 @@ func resume() -> void:
 	pause_menu.hide()
 	get_tree().paused = false
 
+func can_fire() -> bool:
+	return active_fireballs < creature.max_fireballs
+
 func clear_fireballs() -> void:
 	for fireball in fireballs.get_children():
 		fireball.queue_free()
@@ -65,12 +74,18 @@ func _on_item_collected(points: int, damage: int) -> void:
 	creature.take_damage(damage)
 
 func _on_creature_fire_requested(from_position: Vector2, direction: Vector2) -> void:
-	# Only one fireball at a time: a new shot replaces the old one.
-	clear_fireballs()
+	if not can_fire():
+		return
 	var fireball = FIREBALL_SCENE.instantiate()
 	fireball.position = from_position
 	fireball.direction = direction
+	# Fireballs remove themselves when they hit something or leave the screen.
+	fireball.tree_exited.connect(_on_fireball_removed)
 	fireballs.add_child(fireball)
+	active_fireballs += 1
+
+func _on_fireball_removed() -> void:
+	active_fireballs -= 1
 
 func _on_creature_died() -> void:
 	game_over_screen.show_score(score)

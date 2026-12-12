@@ -10,6 +10,8 @@ const MAX_HEALTH = 10
 @onready var screen_size := get_viewport_rect().size
 
 var health: int = MAX_HEALTH
+# How many fireballs can be flying at once. Upgrades can raise this.
+var max_fireballs: int = 1
 var facing_direction: Vector2 = Vector2.RIGHT
 
 func _physics_process(_delta: float) -> void:
