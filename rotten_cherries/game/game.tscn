@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://b8gjy1phnvwjj"]
 
 [ext_resource type="Script" uid="uid://cb4osm8kkw3fp" path="res://game/game.gd" id="1_lquwl"]
-[ext_resource type="PackedScene" uid="uid://bj2cl5heq45ah" path="res://locations/orchard/orchard.tscn" id="orchard_scene"]
 [ext_resource type="PackedScene" uid="uid://ngiy7er54xav" path="res://creature/creature.tscn" id="creature_scene"]
-[ext_resource type="PackedScene" uid="uid://ctrf2addfkp76" path="res://ui/hud.tscn" id="hud_scene"]
-[ext_resource type="PackedScene" uid="uid://bpg1p3h02ubc5" path="res://ui/pause_menu.tscn" id="pause_menu_scene"]
 [ext_resource type="PackedScene" uid="uid://frdivdvpey0k" path="res://ui/game_over_screen.tscn" id="game_over_screen_scene"]
+[ext_resource type="PackedScene" uid="uid://ctrf2addfkp76" path="res://ui/hud.tscn" id="hud_scene"]
+[ext_resource type="PackedScene" uid="uid://bj2cl5heq45ah" path="res://locations/orchard/orchard.tscn" id="orchard_scene"]
+[ext_resource type="PackedScene" uid="uid://bpg1p3h02ubc5" path="res://ui/pause_menu.tscn" id="pause_menu_scene"]
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" unique_id=276525521]
 script = ExtResource("1_lquwl")
 
-[node name="Orchard" parent="." instance=ExtResource("orchard_scene")]
+[node name="Orchard" parent="." unique_id=2102330675 instance=ExtResource("orchard_scene")]
 
-[node name="Creature" parent="." instance=ExtResource("creature_scene")]
+[node name="Fireballs" type="Node2D" parent="." unique_id=95276666]
+
+[node name="Creature" parent="." unique_id=574459135 instance=ExtResource("creature_scene")]
 position = Vector2(200, 200)
 
-[node name="Fireballs" type="Node2D" parent="."]
+[node name="HUD" parent="." unique_id=480991935 instance=ExtResource("hud_scene")]
 
-[node name="HUD" parent="." instance=ExtResource("hud_scene")]
+[node name="PauseMenu" parent="." unique_id=1198365180 instance=ExtResource("pause_menu_scene")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("pause_menu_scene")]
-
-[node name="GameOverScreen" parent="." instance=ExtResource("game_over_screen_scene")]
+[node name="GameOverScreen" parent="." unique_id=1270256081 instance=ExtResource("game_over_screen_scene")]
