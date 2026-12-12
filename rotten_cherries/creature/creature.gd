@@ -26,9 +26,20 @@ func _physics_process(_delta: float) -> void:
 
 	if direction != Vector2.ZERO:
 		facing_direction = direction.normalized()
+		_update_sprite_facing()
 
 	if Input.is_action_just_pressed("fire"):
 		fire_requested.emit(position, facing_direction)
+
+# The texture faces right. Rotate it toward the facing direction, and mirror it
+# when facing left so the creature doesn't end up upside down.
+func _update_sprite_facing() -> void:
+	var sprite: Sprite2D = $Sprite2D
+	if facing_direction.x < 0:
+		sprite.flip_v = true
+	elif facing_direction.x > 0:
+		sprite.flip_v = false
+	sprite.rotation = facing_direction.angle()
 
 func take_damage(amount: int) -> void:
 	if amount <= 0 or health == 0:

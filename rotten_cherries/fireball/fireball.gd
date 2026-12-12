@@ -7,6 +7,10 @@ var direction: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
+	# The texture points left (bright head on the left, flames trailing right),
+	# so add half a turn to point the head along the direction of travel.
+	# Rotating the whole node keeps the capsule collision shape aligned too.
+	rotation = direction.angle() + PI
 
 func _physics_process(delta: float) -> void:
 	position += direction * SPEED * delta
