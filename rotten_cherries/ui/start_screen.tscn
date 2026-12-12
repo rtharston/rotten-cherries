@@ -1,22 +1,21 @@
 [gd_scene format=3 uid="uid://l3dyksei3e4v"]
 
-[ext_resource type="Script" path="res://ui/start_screen.gd" id="script"]
-[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
 [ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature/creature.png" id="creature"]
+[ext_resource type="Script" uid="uid://b20tcith20pun" path="res://ui/start_screen.gd" id="script"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
 
-[node name="StartScreen" type="CanvasLayer"]
+[node name="StartScreen" type="CanvasLayer" unique_id=214996989]
 layer = 3
 script = ExtResource("script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=725768714]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=92361100]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,15 +23,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
 
-[node name="Items" type="VBoxContainer" parent="Center"]
+[node name="Items" type="VBoxContainer" parent="Center" unique_id=1437849456]
+layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="Center/Items"]
+[node name="Title" type="Label" parent="Center/Items" unique_id=165874012]
 layout_mode = 2
 text = "Rotten Cherries"
 horizontal_alignment = 1
 
-[node name="Creature" type="TextureRect" parent="Center/Items"]
+[node name="Creature" type="TextureRect" parent="Center/Items" unique_id=1489831656]
 custom_minimum_size = Vector2(240, 240)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -40,7 +40,7 @@ texture = ExtResource("creature")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StartButton" type="Button" parent="Center/Items"]
+[node name="StartButton" type="Button" parent="Center/Items" unique_id=168044191]
 custom_minimum_size = Vector2(278, 120)
 layout_mode = 2
 size_flags_horizontal = 4

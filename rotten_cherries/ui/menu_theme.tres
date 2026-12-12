@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://dbmtntd44ckp4"]
 
-[sub_resource type="StyleBoxFlat" id="button_normal"]
-bg_color = Color(0.6, 0.45, 0.33, 1)
-
 [sub_resource type="StyleBoxFlat" id="button_hover"]
 bg_color = Color(0.68, 0.53, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+bg_color = Color(0.6, 0.45, 0.33, 1)
 
 [sub_resource type="StyleBoxFlat" id="button_pressed"]
 bg_color = Color(0.48, 0.35, 0.25, 1)

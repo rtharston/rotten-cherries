@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ctrf2addfkp76"]
 
-[ext_resource type="Script" uid="uid://ckm81tfhdfrx1" path="res://ui/hud.gd" id="hud_script"]
 [ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball/fireball.png" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://ckm81tfhdfrx1" path="res://ui/hud.gd" id="hud_script"]
 [ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="menu_theme"]
 
 [sub_resource type="CircleShape2D" id="fire_button_shape"]
@@ -13,14 +13,13 @@ border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-border_color = Color(0.8, 0.8, 0.8, 1)
 corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 corner_detail = 16
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=1688844416]
 layer = 2
 script = ExtResource("hud_script")
 
@@ -38,7 +37,7 @@ offset_right = 70.0
 offset_bottom = 93.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
-[node name="TouchControls" type="Control" parent="."]
+[node name="TouchControls" type="Control" parent="." unique_id=1858363425]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,7 +61,7 @@ action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
-[node name="BottomRight" type="Control" parent="TouchControls"]
+[node name="BottomRight" type="Control" parent="TouchControls" unique_id=1510939792]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -79,7 +78,7 @@ shape = SubResource("fire_button_shape")
 shape_centered = false
 action = "fire"
 
-[node name="Circle" type="Panel" parent="TouchControls/BottomRight/FireButton"]
+[node name="Circle" type="Panel" parent="TouchControls/BottomRight/FireButton" unique_id=1246671295]
 offset_left = -50.0
 offset_top = -50.0
 offset_right = 50.0
@@ -87,11 +86,11 @@ offset_bottom = 50.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("fire_button_circle")
 
-[node name="Fireball" type="Sprite2D" parent="TouchControls/BottomRight/FireButton"]
+[node name="Fireball" type="Sprite2D" parent="TouchControls/BottomRight/FireButton" unique_id=257154687]
 scale = Vector2(0.12730627, 0.16442953)
 texture = ExtResource("7_5vw27")
 
-[node name="PauseButton" type="Button" parent="."]
+[node name="PauseButton" type="Button" parent="." unique_id=1531879854]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
