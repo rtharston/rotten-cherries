@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bcdj7a3ou4tjp"]
 
-[ext_resource type="Script" uid="uid://dtc3eseqv3ej8" path="res://creature.gd" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dtc3eseqv3ej8" path="res://creature/creature.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature/creature.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cb4osm8kkw3fp" path="res://game_scene.gd" id="1_lquwl"]
-[ext_resource type="Script" uid="uid://c05erk7t43k0a" path="res://cherry.gd" id="3_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry.png" id="3_h2yge"]
-[ext_resource type="Script" uid="uid://b7n18uxucs3mc" path="res://fireball.gd" id="6_272bh"]
-[ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball.png" id="7_5vw27"]
-[ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://restart.png" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://c05erk7t43k0a" path="res://cherry/cherry.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c7vgqom2xx6ar" path="res://cherry/cherry.png" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://b7n18uxucs3mc" path="res://fireball/fireball.gd" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball/fireball.png" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://ui/restart.png" id="8_5vw27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5sx2"]
 radius = 42.0119

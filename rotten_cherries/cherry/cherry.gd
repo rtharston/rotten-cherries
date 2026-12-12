@@ -2,8 +2,8 @@ extends Area2D
 
 var is_good: bool = true
 
-const good_cherry_texture = preload("res://cherry.png")
-const rotten_cherry_texture = preload("res://rotten_cherry.png")
+const good_cherry_texture = preload("res://cherry/cherry.png")
+const rotten_cherry_texture = preload("res://cherry/rotten_cherry.png")
 
 @onready var screen_size := get_viewport_rect().size
 

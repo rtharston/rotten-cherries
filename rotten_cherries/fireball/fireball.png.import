@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr87b0nrtje8h"
-path="res://.godot/imported/restart.png-26b7c787948cb57c7b611be1d72180b7.ctex"
+uid="uid://db5ac0fb630v5"
+path="res://.godot/imported/fireball.png-5d9d14bd3dad903f1f8b408add17d650.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://restart.png"
-dest_files=["res://.godot/imported/restart.png-26b7c787948cb57c7b611be1d72180b7.ctex"]
+source_file="res://fireball/fireball.png"
+dest_files=["res://.godot/imported/fireball.png-5d9d14bd3dad903f1f8b408add17d650.ctex"]
 
 [params]
 
