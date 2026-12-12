@@ -105,9 +105,10 @@ action = "fire"
 visibility_mode = 1
 
 [node name="RestartButton" type="TouchScreenButton" parent="GameScene" unique_id=1577063735]
-position = Vector2(16, 107)
+position = Vector2(1000, 40)
 scale = Vector2(0.06714628, 0.06666666)
 texture_normal = ExtResource("8_5vw27")
+action = "restart"
 
 [connection signal="area_entered" from="GameScene/Cherry" to="GameScene/Fireball" method="_on_cherry_area_entered"]
 [connection signal="body_entered" from="GameScene/Cherry" to="GameScene/Creature" method="_on_cherry_body_entered"]
