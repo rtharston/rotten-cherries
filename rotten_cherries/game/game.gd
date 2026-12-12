@@ -11,6 +11,8 @@ const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
 @onready var creature = $Creature
 @onready var fireballs = $Fireballs
 @onready var hud = $HUD
+@onready var pause_menu = $PauseMenu
+@onready var game_over_screen = $GameOverScreen
 
 var score = 0:
 	set(value):
@@ -23,6 +25,10 @@ func _ready() -> void:
 	creature.died.connect(_on_creature_died)
 	creature.fire_requested.connect(_on_creature_fire_requested)
 	location.item_collected.connect(_on_item_collected)
+	hud.pause_pressed.connect(pause)
+	pause_menu.resume_pressed.connect(resume)
+	pause_menu.restart_pressed.connect(restart_requested.emit)
+	game_over_screen.restart_pressed.connect(restart_requested.emit)
 
 	creature.position = location.get_start_position()
 	hud.set_score(score)
@@ -31,6 +37,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if creature.health == 0 and Input.is_action_just_pressed("restart"):
 		restart_requested.emit()
+
+# Pausing freezes everything except nodes whose Process Mode says otherwise,
+# like the pause menu.
+func pause() -> void:
+	get_tree().paused = true
+	pause_menu.show()
+
+func resume() -> void:
+	pause_menu.hide()
+	get_tree().paused = false
 
 func clear_fireballs() -> void:
 	for fireball in fireballs.get_children():
@@ -51,7 +67,7 @@ func _on_creature_fire_requested(from_position: Vector2, direction: Vector2) -> 
 	fireballs.add_child(fireball)
 
 func _on_creature_died() -> void:
-	# TODO: add an end screen
-	hud.show_restart_button()
+	game_over_screen.show_score(score)
+	game_over_screen.show()
 	clear_fireballs()
 	location.hide_collectibles()

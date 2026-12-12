@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://l3dyksei3e4v"]
+
+[ext_resource type="Script" path="res://ui/start_screen.gd" id="script"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature/creature.png" id="creature"]
+
+[node name="StartScreen" type="CanvasLayer"]
+layer = 3
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Items" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Items"]
+layout_mode = 2
+text = "Rotten Cherries"
+horizontal_alignment = 1
+
+[node name="Creature" type="TextureRect" parent="Center/Items"]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("creature")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="Center/Items"]
+custom_minimum_size = Vector2(278, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start"

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bj2cl5heq45ah" path="res://locations/orchard/orchard.tscn" id="orchard_scene"]
 [ext_resource type="PackedScene" uid="uid://ngiy7er54xav" path="res://creature/creature.tscn" id="creature_scene"]
 [ext_resource type="PackedScene" uid="uid://ctrf2addfkp76" path="res://ui/hud.tscn" id="hud_scene"]
+[ext_resource type="PackedScene" uid="uid://bpg1p3h02ubc5" path="res://ui/pause_menu.tscn" id="pause_menu_scene"]
+[ext_resource type="PackedScene" uid="uid://frdivdvpey0k" path="res://ui/game_over_screen.tscn" id="game_over_screen_scene"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_lquwl")
@@ -16,3 +18,7 @@ position = Vector2(200, 200)
 [node name="Fireballs" type="Node2D" parent="."]
 
 [node name="HUD" parent="." instance=ExtResource("hud_scene")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu_scene")]
+
+[node name="GameOverScreen" parent="." instance=ExtResource("game_over_screen_scene")]

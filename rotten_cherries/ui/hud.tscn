@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckm81tfhdfrx1" path="res://ui/hud.gd" id="hud_script"]
 [ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball/fireball.png" id="7_5vw27"]
-[ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://ui/restart.png" id="8_5vw27"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="menu_theme"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 2
@@ -39,9 +39,17 @@ texture_normal = ExtResource("7_5vw27")
 action = "fire"
 visibility_mode = 1
 
-[node name="RestartButton" type="TouchScreenButton" parent="." unique_id=1577063735]
-visible = false
-position = Vector2(1000, 40)
-scale = Vector2(0.06714628, 0.06666666)
-texture_normal = ExtResource("8_5vw27")
-action = "restart"
+[node name="PauseButton" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = 90.0
+grow_horizontal = 0
+focus_mode = 0
+theme = ExtResource("menu_theme")
+theme_override_font_sizes/font_size = 28
+action_mode = 0
+text = "Pause"

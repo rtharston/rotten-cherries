@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bpg1p3h02ubc5"]
+
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="script"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://ui/restart.png" id="restart"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 2
+layer = 3
+visible = false
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.8)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Items" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Items"]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Items"]
+custom_minimum_size = Vector2(278, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume"
+
+[node name="RestartButton" type="TextureButton" parent="Center/Items"]
+custom_minimum_size = Vector2(278, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("restart")
+ignore_texture_size = true
+stretch_mode = 5
