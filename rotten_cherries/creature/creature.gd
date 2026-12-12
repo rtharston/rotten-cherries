@@ -6,6 +6,12 @@ signal fire_requested(from_position: Vector2, direction: Vector2)
 
 const SPEED = 300.0
 const MAX_HEALTH = 10
+# In the texture the creature faces right, but its mouth is about 60 degrees
+# below that, toward the lower right (clockwise, since y points down).
+const MOUTH_ANGLE = PI / 3.0
+# How far from the creature's center fireballs start, so they appear to come
+# out of its mouth rather than its middle.
+const FIRE_OFFSET = 30.0
 
 @onready var screen_size := get_viewport_rect().size
 
@@ -29,17 +35,19 @@ func _physics_process(_delta: float) -> void:
 		_update_sprite_facing()
 
 	if Input.is_action_just_pressed("fire"):
-		fire_requested.emit(position, facing_direction)
+		fire_requested.emit(position + facing_direction * FIRE_OFFSET, facing_direction)
 
-# The texture faces right. Rotate it toward the facing direction, and mirror it
-# when facing left so the creature doesn't end up upside down.
+# Rotate the sprite so its mouth points along the facing direction, and mirror
+# it when facing left so the creature doesn't end up upside down.
 func _update_sprite_facing() -> void:
 	var sprite: Sprite2D = $Sprite2D
 	if facing_direction.x < 0:
 		sprite.flip_v = true
 	elif facing_direction.x > 0:
 		sprite.flip_v = false
-	sprite.rotation = facing_direction.angle()
+	# Mirroring flips which side of the texture's axis the mouth is on.
+	var mouth_angle := -MOUTH_ANGLE if sprite.flip_v else MOUTH_ANGLE
+	sprite.rotation = facing_direction.angle() - mouth_angle
 
 func take_damage(amount: int) -> void:
 	if amount <= 0 or health == 0:
