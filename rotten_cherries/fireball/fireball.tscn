@@ -8,6 +8,8 @@ radius = 14.5
 height = 65.0
 
 [node name="Fireball" type="Area2D" unique_id=1646724378]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("6_272bh")
 metadata/_edit_group_ = true
 

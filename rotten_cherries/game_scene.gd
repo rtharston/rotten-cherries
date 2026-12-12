@@ -1,40 +1,21 @@
 extends CanvasLayer
 
-@onready var score_label = $"Score"
-@onready var health_label = $"Health"
+const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
+const CREATURE_START_POSITION = Vector2(200, 200)
 
-@onready var restart_button = $"RestartButton"
-
-@onready var creature = $"Creature"
-@onready var cherry = $"Cherry"
-@onready var fireball = $"Fireball"
+signal score_changed(new_score)
 
 @export var chance_of_good = 7
 
-signal health_changed(new_health)
-signal score_changed(new_score)
+@onready var score_label = $"Score"
+@onready var health_label = $"Health"
+@onready var restart_button = $"RestartButton"
 
-const CREATURE_START_POSITION = Vector2(200, 200)
-const OFF_SCENE_POSITION = Vector2(-100, -100)
+@onready var creature = $"Creature"
+@onready var fireballs = $"Fireballs"
 
-const DEFAULT_HEALTH = 10
-
-var health = DEFAULT_HEALTH:
-	set(value):
-		if value < 0:
-			assert("don't go less than 0")
-			return
-		if health == value:
-			return
-		health = value
-		health_changed.emit(health)
-		update_health_label(health)
-		if health == 0:
-			creature.position = OFF_SCENE_POSITION
-			restart_button.visible = true
-			#cherry.position = OFF_SCENE_POSITION * 10
-			#creature.queue_free()
-			# TODO: add an end screen and way to start over
+# Every cherry in the scene. cherry.tscn puts itself in the "cherries" group.
+@onready var cherries = get_tree().get_nodes_in_group("cherries")
 
 var score = 0:
 	set(value):
@@ -44,51 +25,64 @@ var score = 0:
 		score_changed.emit(score)
 		update_score_label(score)
 
-func update_score_label(new_value: int) -> void:
-	score_label.text = "Score: %d" % new_value
-	
-func update_health_label(new_value: int) -> void:
-	health_label.text = "Health: %d" % new_value
-	
 func _ready() -> void:
-	cherry.body_entered.connect(hit_cherry)
-	cherry.area_entered.connect(shot_cherry)
+	creature.health_changed.connect(update_health_label)
+	creature.died.connect(_on_creature_died)
+	creature.fire_requested.connect(_on_creature_fire_requested)
+
+	for cherry in cherries:
+		# bind() adds the cherry as the last argument, so we know which one it was.
+		cherry.collected.connect(_on_cherry_collected.bind(cherry))
+		cherry.shot.connect(place_cherry.bind(cherry))
 
 	restart()
 	update_score_label(score)
-	update_health_label(health)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if health <= 0 and Input.is_action_just_pressed("restart"):
+func _process(_delta: float) -> void:
+	if creature.health == 0 and Input.is_action_just_pressed("restart"):
 		restart()
 
-func hit_cherry(_body: Node2D) -> void:
-	if cherry.is_good:
-		score += 1
-	else:
-		health -= 1
+func update_score_label(new_value: int) -> void:
+	score_label.text = "Score: %d" % new_value
 
-	recreate_cherry()
-
-func shot_cherry(_area: Area2D) -> void:
-	fireball.position = OFF_SCENE_POSITION
-	fireball.direction = Vector2.ZERO
-	recreate_cherry()
-
-func recreate_cherry() -> void:
-	if health == 0:
-		cherry.position = OFF_SCENE_POSITION * 10
-	else:
-		# set up the new cherry
-		var new_is_good = randi_range(0, 10) < chance_of_good
-		cherry.set_is_good(new_is_good)
-		cherry.randomize_position()
+func update_health_label(new_value: int) -> void:
+	health_label.text = "Health: %d" % new_value
 
 func restart() -> void:
 	restart_button.visible = false
-	health = DEFAULT_HEALTH
 	score = 0
-	creature.position = CREATURE_START_POSITION
-	recreate_cherry()
-	
+	creature.reset(CREATURE_START_POSITION)
+	for cherry in cherries:
+		cherry.show()
+		place_cherry(cherry)
+
+# Turn a cherry into a "new" one: good or rotten, somewhere else on screen.
+func place_cherry(cherry) -> void:
+	cherry.set_is_good(randi_range(0, 10) < chance_of_good)
+	cherry.randomize_position()
+
+func clear_fireballs() -> void:
+	for fireball in fireballs.get_children():
+		fireball.queue_free()
+
+func _on_cherry_collected(points: int, damage: int, cherry) -> void:
+	if creature.health == 0:
+		return
+	score += points
+	creature.take_damage(damage)
+	place_cherry(cherry)
+
+func _on_creature_fire_requested(from_position: Vector2, direction: Vector2) -> void:
+	# Only one fireball at a time: a new shot replaces the old one.
+	clear_fireballs()
+	var fireball = FIREBALL_SCENE.instantiate()
+	fireball.position = from_position
+	fireball.direction = direction
+	fireballs.add_child(fireball)
+
+func _on_creature_died() -> void:
+	# TODO: add an end screen
+	restart_button.visible = true
+	clear_fireballs()
+	for cherry in cherries:
+		cherry.hide()

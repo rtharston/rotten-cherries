@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cr87b0nrtje8h" path="res://ui/restart.png" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://ngiy7er54xav" path="res://creature/creature.tscn" id="creature_scene"]
 [ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://cherry/cherry.tscn" id="cherry_scene"]
-[ext_resource type="PackedScene" uid="uid://ceebni1hfiqpv" path="res://fireball/fireball.tscn" id="fireball_scene"]
 
 [node name="Node2D" type="Node2D" unique_id=1322532314]
 
@@ -25,8 +24,7 @@ position = Vector2(172, 511)
 [node name="Cherry" parent="GameScene" unique_id=1615509349 instance=ExtResource("cherry_scene")]
 position = Vector2(890, 152)
 
-[node name="Fireball" parent="GameScene" unique_id=1646724378 instance=ExtResource("fireball_scene")]
-position = Vector2(-72, 312)
+[node name="Fireballs" type="Node2D" parent="GameScene" unique_id=1646724378]
 
 [node name="Score" type="Label" parent="GameScene" unique_id=531124968]
 offset_left = 30.0
