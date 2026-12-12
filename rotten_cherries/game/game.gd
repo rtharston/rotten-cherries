@@ -22,7 +22,7 @@ func _ready() -> void:
 	creature.health_changed.connect(hud.set_health)
 	creature.died.connect(_on_creature_died)
 	creature.fire_requested.connect(_on_creature_fire_requested)
-	location.collected.connect(_on_collected)
+	location.item_collected.connect(_on_item_collected)
 
 	creature.position = location.get_start_position()
 	hud.set_score(score)
@@ -36,7 +36,7 @@ func clear_fireballs() -> void:
 	for fireball in fireballs.get_children():
 		fireball.queue_free()
 
-func _on_collected(points: int, damage: int) -> void:
+func _on_item_collected(points: int, damage: int) -> void:
 	if creature.health == 0:
 		return
 	score += points

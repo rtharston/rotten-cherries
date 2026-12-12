@@ -1,7 +1,7 @@
 extends Area2D
 
 signal collected(points: int, damage: int)
-signal shot
+signal hit_by_fireball
 
 var is_good: bool = true
 
@@ -33,4 +33,4 @@ func _on_creature_entered(_body: Node2D) -> void:
 		collected.emit(0, 1)
 
 func _on_fireball_entered(_area: Area2D) -> void:
-	shot.emit()
+	hit_by_fireball.emit()
