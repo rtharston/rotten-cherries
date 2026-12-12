@@ -4,6 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://db5ac0fb630v5" path="res://fireball/fireball.png" id="7_5vw27"]
 [ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="menu_theme"]
 
+[sub_resource type="CircleShape2D" id="fire_button_shape"]
+radius = 50.0
+
+[sub_resource type="StyleBoxFlat" id="fire_button_circle"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8, 0.8, 0.8, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 16
+
 [node name="HUD" type="CanvasLayer"]
 layer = 2
 script = ExtResource("hud_script")
@@ -22,7 +38,9 @@ offset_right = 68.0
 offset_bottom = 93.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1185710052]
+[node name="TouchControls" type="Node2D" parent="."]
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="TouchControls" unique_id=1185710052]
 offset_left = 61.0
 offset_top = 555.0
 offset_right = 101.0
@@ -32,12 +50,23 @@ action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
-[node name="FireButton" type="TouchScreenButton" parent="." unique_id=1022289784]
-position = Vector2(991, 547)
-scale = Vector2(0.12730627, 0.16442953)
-texture_normal = ExtResource("7_5vw27")
+[node name="FireButton" type="TouchScreenButton" parent="TouchControls" unique_id=1022289784]
+position = Vector2(1025.5, 571.5)
+shape = SubResource("fire_button_shape")
+shape_centered = false
 action = "fire"
-visibility_mode = 1
+
+[node name="Circle" type="Panel" parent="TouchControls/FireButton"]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("fire_button_circle")
+
+[node name="Fireball" type="Sprite2D" parent="TouchControls/FireButton"]
+scale = Vector2(0.12730627, 0.16442953)
+texture = ExtResource("7_5vw27")
 
 [node name="PauseButton" type="Button" parent="."]
 anchors_preset = 1

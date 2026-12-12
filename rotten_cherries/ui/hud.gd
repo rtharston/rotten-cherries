@@ -5,11 +5,15 @@ signal pause_pressed
 @onready var score_label = $Score
 @onready var health_label = $Health
 @onready var pause_button = $PauseButton
-@onready var joystick = $VirtualJoystick
+@onready var touch_controls = $TouchControls
+@onready var joystick = $TouchControls/VirtualJoystick
 
 var joystick_in_use: bool = false
 
 func _ready() -> void:
+	# The joystick and fire button are only useful on a touchscreen.
+	touch_controls.visible = DisplayServer.is_touchscreen_available()
+
 	joystick.pressed.connect(_on_joystick_pressed)
 	joystick.released.connect(_on_joystick_released)
 	pause_button.pressed.connect(pause_pressed.emit)
