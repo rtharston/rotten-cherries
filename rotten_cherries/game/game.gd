@@ -103,6 +103,7 @@ func save_world() -> void:
 		collectibles = location.get_collectibles_state(),
 	})
 	SaveData.save_world_stats(world_id, stats)
+	SaveData.record_score(score)
 
 # Anything missing from the save stays how a new world would have it.
 func load_world() -> void:
@@ -154,7 +155,6 @@ func _on_fireball_removed() -> void:
 	active_fireballs -= 1
 
 func _on_creature_died() -> void:
-	SaveData.record_score(score)
 	SaveData.mark_world_dead(world_id)
 	save_world()
 	game_over_screen.show_score(score, SaveData.load_high_score())
