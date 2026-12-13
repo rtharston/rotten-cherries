@@ -41,10 +41,10 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 24
 
-[node name="CreateButton" type="Button" parent="Center/Items/WorldButtons" unique_id=168044191]
+[node name="ResumeButton" type="Button" parent="Center/Items/WorldButtons" unique_id=168044191]
 custom_minimum_size = Vector2(340, 120)
 layout_mode = 2
-text = "Create World"
+text = "Resume"
 
 [node name="ChooseButton" type="Button" parent="Center/Items/WorldButtons" unique_id=1253930424]
 custom_minimum_size = Vector2(340, 120)

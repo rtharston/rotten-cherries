@@ -49,12 +49,17 @@ theme_override_constants/separation = 16
 [node name="BottomRow" type="HBoxContainer" parent="Margin/Items" unique_id=1195178664]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 48
+theme_override_constants/separation = 32
 
 [node name="BackButton" type="Button" parent="Margin/Items/BottomRow" unique_id=214384373]
-custom_minimum_size = Vector2(278, 100)
+custom_minimum_size = Vector2(180, 100)
 layout_mode = 2
 text = "Back"
+
+[node name="CreateButton" type="Button" parent="Margin/Items/BottomRow" unique_id=1549012097]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+text = "Create World"
 
 [node name="ShowDead" type="CheckBox" parent="Margin/Items/BottomRow" unique_id=465905315]
 layout_mode = 2

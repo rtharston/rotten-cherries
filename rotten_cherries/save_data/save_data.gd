@@ -3,6 +3,7 @@ extends RefCounted
 # Reads and writes everything that's kept between sessions:
 #
 #   user://high_score.cfg          the best score from any world
+#   user://settings.cfg            which world was loaded most recently
 #   user://worlds/<id>/world.cfg   facts about the world, like its name and if
 #                                  it's dead, and its stats
 #   user://worlds/<id>/state.dat   how things were when it was last played
@@ -12,6 +13,7 @@ extends RefCounted
 # so how they ended isn't lost.
 
 const HIGH_SCORE_PATH = "user://high_score.cfg"
+const SETTINGS_PATH = "user://settings.cfg"
 const WORLDS_DIR = "user://worlds"
 # Raise this if the save format changes, so old worlds can be recognized.
 const WORLD_VERSION = 1
@@ -28,6 +30,21 @@ static func record_score(score: int) -> void:
 	var config := ConfigFile.new()
 	config.set_value("scores", "high_score", score)
 	_check(config.save(HIGH_SCORE_PATH), HIGH_SCORE_PATH)
+
+static func save_last_world(world_id: String) -> void:
+	var config := ConfigFile.new()
+	config.load(SETTINGS_PATH)  # Keep any other settings.
+	config.set_value("worlds", "last_world", world_id)
+	_check(config.save(SETTINGS_PATH), SETTINGS_PATH)
+
+# The most recently loaded world, or "" if it's missing or dead.
+static func get_world_to_resume() -> String:
+	var config := ConfigFile.new()
+	config.load(SETTINGS_PATH)
+	var world_id: String = config.get_value("worlds", "last_world", "")
+	if world_id not in get_world_ids() or is_world_dead(world_id):
+		return ""
+	return world_id
 
 # Each world's folder name is its ID, so the folders are the list of worlds.
 static func get_world_ids() -> PackedStringArray:

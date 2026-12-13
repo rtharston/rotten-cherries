@@ -16,21 +16,23 @@ func _ready() -> void:
 
 func show_start_screen() -> void:
 	var start_screen = START_SCREEN_SCENE.instantiate()
-	start_screen.create_world_pressed.connect(show_create_world_screen)
+	var world_to_resume = SaveData.get_world_to_resume()
+	start_screen.resume_pressed.connect(start_game.bind(world_to_resume))
+	start_screen.set_resume_enabled(world_to_resume != "")
 	start_screen.choose_world_pressed.connect(show_choose_world_screen)
 	start_screen.show_high_score(SaveData.load_high_score())
-	start_screen.set_choose_enabled(not SaveData.get_world_ids().is_empty())
 	switch_to(start_screen)
 
 func show_create_world_screen() -> void:
 	var create_world_screen = CREATE_WORLD_SCREEN_SCENE.instantiate()
 	create_world_screen.world_named.connect(create_world)
-	create_world_screen.back_pressed.connect(show_start_screen)
+	create_world_screen.back_pressed.connect(show_choose_world_screen)
 	switch_to(create_world_screen)
 
 func show_choose_world_screen() -> void:
 	var choose_world_screen = CHOOSE_WORLD_SCREEN_SCENE.instantiate()
 	choose_world_screen.world_chosen.connect(start_game)
+	choose_world_screen.create_world_pressed.connect(show_create_world_screen)
 	choose_world_screen.back_pressed.connect(show_start_screen)
 	switch_to(choose_world_screen)
 
@@ -39,6 +41,7 @@ func create_world(world_name: String) -> void:
 
 # Every world gets a new Game, so nothing carries over from the last one.
 func start_game(world_id: String) -> void:
+	SaveData.save_last_world(world_id)
 	var game = GAME_SCENE.instantiate()
 	game.world_id = world_id
 	game.restart_requested.connect(start_game.bind(world_id))

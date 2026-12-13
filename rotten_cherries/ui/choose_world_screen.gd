@@ -4,6 +4,7 @@ extends CanvasLayer
 # out at the bottom, and can be hidden with the check box.
 
 signal world_chosen(world_id: String)
+signal create_world_pressed
 signal back_pressed
 
 const WORLD_BUTTON_SCENE = preload("res://ui/world_button.tscn")
@@ -16,6 +17,7 @@ var dead_world_buttons = []
 
 func _ready() -> void:
 	$Margin/Items/BottomRow/BackButton.pressed.connect(back_pressed.emit)
+	$Margin/Items/BottomRow/CreateButton.pressed.connect(create_world_pressed.emit)
 	show_dead.toggled.connect(_on_show_dead_toggled)
 
 	var world_ids = Array(SaveData.get_world_ids())
