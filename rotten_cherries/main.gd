@@ -44,9 +44,7 @@ func start_game(world_id: String) -> void:
 	SaveData.save_last_world(world_id)
 	var game = GAME_SCENE.instantiate()
 	game.world_id = world_id
-	game.restart_requested.connect(start_game.bind(world_id))
 	game.exit_requested.connect(show_start_screen)
-	game.create_world_requested.connect(show_create_world_screen)
 	switch_to(game)
 
 # Throw away the old screen, if there is one, and show the new one.

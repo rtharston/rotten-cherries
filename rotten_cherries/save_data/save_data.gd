@@ -9,7 +9,7 @@ extends RefCounted
 #   user://worlds/<id>/state.dat   how things were when it was last played
 #
 # The high score is outside the worlds so it survives a world being deleted.
-# A world with no state.dat is brand new, or was reset. Dead worlds keep theirs,
+# A world with no state.dat is brand new. Dead worlds keep theirs,
 # so how they ended isn't lost.
 
 const HIGH_SCORE_PATH = "user://high_score.cfg"
@@ -129,19 +129,6 @@ static func load_world_state(world_id: String) -> Dictionary:
 		return {}
 	var state = file.get_var()
 	return state if state is Dictionary else {}
-
-# Forget what happened in a world, stats included, but keep the world itself.
-static func reset_world(world_id: String) -> void:
-	var state_path := _world_file(world_id, "state.dat")
-	if FileAccess.file_exists(state_path):
-		_check(DirAccess.remove_absolute(state_path), state_path)
-
-	var path := _world_file(world_id, "world.cfg")
-	var config := ConfigFile.new()
-	config.load(path)
-	if config.has_section("stats"):
-		config.erase_section("stats")
-		_check(config.save(path), path)
 
 static func _world_file(world_id: String, file_name: String) -> String:
 	return WORLDS_DIR.path_join(world_id).path_join(file_name)
