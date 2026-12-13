@@ -1,11 +1,13 @@
 extends Node2D
 
-# One playthrough, from full health until the creature dies.
+# One playthrough of a world, until the creature dies. It continues from where
+# the world was last saved, and saves it again when the game is closing.
 
 signal restart_requested
 signal score_changed(new_score: int)
 
 const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
+const SaveData = preload("res://save_data/save_data.gd")
 
 @onready var location = $Orchard
 @onready var creature = $Creature
@@ -13,6 +15,9 @@ const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
 @onready var hud = $HUD
 @onready var pause_menu = $PauseMenu
 @onready var game_over_screen = $GameOverScreen
+
+# Which saved world this is. Set this before adding the game to the tree.
+var world_id: String
 
 var score = 0:
 	set(value):
@@ -33,12 +38,21 @@ func _ready() -> void:
 	location.item_collected.connect(_on_item_collected)
 	hud.pause_pressed.connect(pause)
 	pause_menu.resume_pressed.connect(resume)
-	pause_menu.restart_pressed.connect(restart_requested.emit)
+	pause_menu.restart_pressed.connect(restart)
 	game_over_screen.restart_pressed.connect(restart_requested.emit)
 
 	creature.position = location.get_start_position()
+	load_world()
 	hud.set_score(score)
 	hud.set_health(creature.health)
+
+func _notification(what: int) -> void:
+	match what:
+		# The window is closing, or Android's back button is closing the app.
+		# Phones can also close an app without warning once it's in the
+		# background, so save as soon as it goes there.
+		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST, NOTIFICATION_APPLICATION_PAUSED:
+			save_world()
 
 func _process(_delta: float) -> void:
 	if creature.health == 0 and Input.is_action_just_pressed("restart"):
@@ -59,6 +73,27 @@ func pause() -> void:
 func resume() -> void:
 	pause_menu.hide()
 	get_tree().paused = false
+
+# Give up on this playthrough and start the same world over.
+func restart() -> void:
+	SaveData.reset_world(world_id)
+	restart_requested.emit()
+
+func save_world() -> void:
+	SaveData.save_world_state(world_id, {
+		score = score,
+		health = creature.health,
+		creature_position = creature.position,
+		collectibles = location.get_collectibles_state(),
+	})
+
+# Anything missing from the save stays how a new world would have it.
+func load_world() -> void:
+	var state = SaveData.load_world_state(world_id)
+	score = state.get("score", score)
+	creature.health = state.get("health", creature.health)
+	creature.position = state.get("creature_position", creature.position)
+	location.restore_collectibles(state.get("collectibles", []))
 
 func can_fire() -> bool:
 	return active_fireballs < creature.max_fireballs
@@ -88,7 +123,10 @@ func _on_fireball_removed() -> void:
 	active_fireballs -= 1
 
 func _on_creature_died() -> void:
-	game_over_screen.show_score(score)
+	SaveData.record_score(score)
+	SaveData.mark_world_dead(world_id)
+	save_world()
+	game_over_screen.show_score(score, SaveData.load_high_score())
 	game_over_screen.show()
 	clear_fireballs()
 	location.hide_collectibles()

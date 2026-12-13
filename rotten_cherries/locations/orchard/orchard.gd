@@ -1,8 +1,8 @@
 extends Node2D
 
-# A place the creature can visit. The game uses these three things, so
-# every new location needs them too: the item_collected signal,
-# get_start_position() and hide_collectibles().
+# A place the creature can visit. The game uses these things, so every new
+# location needs them too: the item_collected signal, get_start_position(),
+# hide_collectibles(), get_collectibles_state() and restore_collectibles().
 
 signal item_collected(points: int, damage: int)
 
@@ -24,6 +24,18 @@ func get_start_position() -> Vector2:
 func hide_collectibles() -> void:
 	collectibles.hide()
 
+# What to save about the collectibles, in the same order as the nodes.
+func get_collectibles_state() -> Array:
+	var states = []
+	for collectible in collectibles.get_children():
+		states.append(collectible.get_state())
+	return states
+
+# If there are more collectibles than were saved, the extras stay random.
+func restore_collectibles(states: Array) -> void:
+	for i in mini(states.size(), collectibles.get_child_count()):
+		collectibles.get_child(i).restore_state(states[i])
+
 # Turn a collectible into a "new" one: a random type, somewhere else on screen.
 func respawn_collectible(collectible) -> void:
 	# For now every location uses the same odds, from the weights in
@@ -32,5 +44,7 @@ func respawn_collectible(collectible) -> void:
 	collectible.randomize_position()
 
 func _on_collectible_collected(points: int, damage: int, collectible) -> void:
-	item_collected.emit(points, damage)
+	# Respawn first. If this kills the creature the world is saved right away,
+	# and the item that was just collected shouldn't be in the save.
 	respawn_collectible(collectible)
+	item_collected.emit(points, damage)

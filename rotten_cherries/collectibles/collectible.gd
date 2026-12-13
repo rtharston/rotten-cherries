@@ -64,12 +64,24 @@ func _ready() -> void:
 func set_type(new_type: Type) -> void:
 	type = new_type
 	is_rotten = type == Type.CHERRY and randi_range(1, 10) > good_cherries_out_of_10
-	_set_texture(ROTTEN_CHERRY_TEXTURE if is_rotten else ITEMS[type].texture)
+	_update_texture()
 
 func randomize_position() -> void:
 	position = screen_size * Vector2(randf(), randf())
 
-func _set_texture(texture: Texture2D) -> void:
+# Types are saved by name, so old saves still work if the list is reordered.
+func get_state() -> Dictionary:
+	return { type = Type.find_key(type), is_rotten = is_rotten, position = position }
+
+func restore_state(state: Dictionary) -> void:
+	type = Type.get(state.type, Type.CHERRY)
+	is_rotten = state.is_rotten
+	# The screen may be smaller than when this was saved, so keep it reachable.
+	position = state.position.clamp(Vector2.ZERO, screen_size)
+	_update_texture()
+
+func _update_texture() -> void:
+	var texture: Texture2D = ROTTEN_CHERRY_TEXTURE if is_rotten else ITEMS[type].texture
 	sprite.texture = texture
 	var texture_size := texture.get_size()
 	sprite.scale = Vector2.ONE * (DISPLAY_SIZE / maxf(texture_size.x, texture_size.y))
