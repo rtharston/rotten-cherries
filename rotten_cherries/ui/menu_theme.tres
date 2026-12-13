@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dbmtntd44ckp4"]
 
-[ext_resource type="Texture2D" path="res://ui/checkbox_off.svg" id="checkbox_off"]
-[ext_resource type="Texture2D" path="res://ui/checkbox_on.svg" id="checkbox_on"]
+[ext_resource type="Texture2D" uid="uid://cxwiaicp778gs" path="res://ui/checkbox_off.svg" id="checkbox_off"]
+[ext_resource type="Texture2D" uid="uid://b1i538coqxqco" path="res://ui/checkbox_on.svg" id="checkbox_on"]
 
 [sub_resource type="StyleBoxFlat" id="button_disabled"]
 bg_color = Color(0.87, 0.83, 0.79, 1)
