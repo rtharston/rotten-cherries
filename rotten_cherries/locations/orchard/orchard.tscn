@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bj2cl5heq45ah"]
 
+[ext_resource type="Texture2D" uid="uid://bci5oretyhp2u" path="res://locations/orchard/orchard_v0.png" id="2_jpx54"]
 [ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://collectibles/collectible.tscn" id="collectible_scene"]
 [ext_resource type="Script" uid="uid://fokdaby6ahp3" path="res://locations/orchard/orchard.gd" id="orchard_script"]
 
@@ -9,12 +10,15 @@ script = ExtResource("orchard_script")
 [node name="Background" type="CanvasLayer" parent="." unique_id=681324149]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="Background" unique_id=293152742]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=306800641]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_jpx54")
+expand_mode = 1
 
 [node name="StartPosition" type="Marker2D" parent="." unique_id=64513081]
 position = Vector2(200, 200)
