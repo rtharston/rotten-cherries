@@ -19,7 +19,7 @@ func show_start_screen() -> void:
 	start_screen.create_world_pressed.connect(show_create_world_screen)
 	start_screen.choose_world_pressed.connect(show_choose_world_screen)
 	start_screen.show_high_score(SaveData.load_high_score())
-	start_screen.set_choose_enabled(not SaveData.get_living_world_ids().is_empty())
+	start_screen.set_choose_enabled(not SaveData.get_world_ids().is_empty())
 	switch_to(start_screen)
 
 func show_create_world_screen() -> void:

@@ -35,13 +35,6 @@ static func get_world_ids() -> PackedStringArray:
 		return []
 	return DirAccess.get_directories_at(WORLDS_DIR)
 
-static func get_living_world_ids() -> Array[String]:
-	var living: Array[String] = []
-	for world_id in get_world_ids():
-		if not is_world_dead(world_id):
-			living.append(world_id)
-	return living
-
 # Worlds made before worlds had names go by their ID.
 static func get_world_name(world_id: String) -> String:
 	var config := ConfigFile.new()

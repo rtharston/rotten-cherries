@@ -46,8 +46,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="BackButton" type="Button" parent="Margin/Items" unique_id=1397345742]
-custom_minimum_size = Vector2(278, 100)
+[node name="BottomRow" type="HBoxContainer" parent="Margin/Items" unique_id=1195178664]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 48
+
+[node name="BackButton" type="Button" parent="Margin/Items/BottomRow" unique_id=214384373]
+custom_minimum_size = Vector2(278, 100)
+layout_mode = 2
 text = "Back"
+
+[node name="ShowDead" type="CheckBox" parent="Margin/Items/BottomRow" unique_id=465905315]
+layout_mode = 2
+button_pressed = true
+text = "Show dead worlds"
