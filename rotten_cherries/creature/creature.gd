@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal health_changed(new_health: int)
 signal died
+signal moved(distance: float)
 signal fire_requested(from_position: Vector2, direction: Vector2)
 
 const SPEED = 300.0
@@ -27,8 +28,12 @@ func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
 	velocity = direction * SPEED
 
+	var old_position := position
 	move_and_slide()
 	position = position.clamp(Vector2.ZERO, screen_size)
+	# Measured afterwards, so pushing against the edge of the screen doesn't count.
+	if position != old_position:
+		moved.emit(old_position.distance_to(position))
 
 	if direction != Vector2.ZERO:
 		facing_direction = direction.normalized()

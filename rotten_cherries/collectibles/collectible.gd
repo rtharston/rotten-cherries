@@ -69,6 +69,10 @@ func set_type(new_type: Type) -> void:
 func randomize_position() -> void:
 	position = screen_size * Vector2(randf(), randf())
 
+# What this counts as in the stats. Rotten cherries are counted separately.
+func get_item_name() -> String:
+	return "ROTTEN_CHERRY" if is_rotten else Type.find_key(type)
+
 # Types are saved by name, so old saves still work if the list is reordered.
 func get_state() -> Dictionary:
 	return { type = Type.find_key(type), is_rotten = is_rotten, position = position }

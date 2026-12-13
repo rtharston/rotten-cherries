@@ -3,7 +3,8 @@ extends RefCounted
 # Reads and writes everything that's kept between sessions:
 #
 #   user://high_score.cfg          the best score from any world
-#   user://worlds/<id>/world.cfg   facts about the world, like if it's dead
+#   user://worlds/<id>/world.cfg   facts about the world, like if it's dead, and
+#                                  its stats
 #   user://worlds/<id>/state.dat   how things were when it was last played
 #
 # The high score is outside the worlds so it survives a world being deleted.
@@ -67,6 +68,24 @@ static func save_world_state(world_id: String, state: Dictionary) -> void:
 	file.store_var(state)
 	file.close()
 
+static func save_world_stats(world_id: String, stats: Dictionary) -> void:
+	var path := _world_file(world_id, "world.cfg")
+	var config := ConfigFile.new()
+	config.load(path)  # Keep the other facts about the world.
+	for stat in stats:
+		config.set_value("stats", stat, stats[stat])
+	_check(config.save(path), path)
+
+# Only has the stats that were saved, so a new world's is empty.
+static func load_world_stats(world_id: String) -> Dictionary:
+	var config := ConfigFile.new()
+	config.load(_world_file(world_id, "world.cfg"))
+	var stats := {}
+	if config.has_section("stats"):
+		for stat in config.get_section_keys("stats"):
+			stats[stat] = config.get_value("stats", stat)
+	return stats
+
 # Returns an empty dictionary if the world should start fresh.
 static func load_world_state(world_id: String) -> Dictionary:
 	var path := _world_file(world_id, "state.dat")
@@ -79,11 +98,18 @@ static func load_world_state(world_id: String) -> Dictionary:
 	var state = file.get_var()
 	return state if state is Dictionary else {}
 
-# Forget what happened in a world, but keep the world itself.
+# Forget what happened in a world, stats included, but keep the world itself.
 static func reset_world(world_id: String) -> void:
-	var path := _world_file(world_id, "state.dat")
-	if FileAccess.file_exists(path):
-		_check(DirAccess.remove_absolute(path), path)
+	var state_path := _world_file(world_id, "state.dat")
+	if FileAccess.file_exists(state_path):
+		_check(DirAccess.remove_absolute(state_path), state_path)
+
+	var path := _world_file(world_id, "world.cfg")
+	var config := ConfigFile.new()
+	config.load(path)
+	if config.has_section("stats"):
+		config.erase_section("stats")
+		_check(config.save(path), path)
 
 static func _world_file(world_id: String, file_name: String) -> String:
 	return WORLDS_DIR.path_join(world_id).path_join(file_name)
