@@ -10,6 +10,9 @@ func _ready() -> void:
 	$Center/Items/ResumeButton.pressed.connect(resume_pressed.emit)
 	$Center/Items/ExitButton.pressed.connect(exit_pressed.emit)
 
+func show_world_name(world_name: String) -> void:
+	$Center/Items/WorldName.text = world_name
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		# Mark the key press as used, so the game doesn't see it too and

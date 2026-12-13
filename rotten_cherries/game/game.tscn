@@ -21,4 +21,8 @@ position = Vector2(200, 200)
 
 [node name="PauseMenu" parent="." unique_id=1198365180 instance=ExtResource("pause_menu_scene")]
 
+[node name="AutosaveTimer" type="Timer" parent="." unique_id=822544311]
+wait_time = 30.0
+autostart = true
+
 [node name="GameOverScreen" parent="." unique_id=1270256081 instance=ExtResource("game_over_screen_scene")]

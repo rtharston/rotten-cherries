@@ -14,6 +14,13 @@ func _ready() -> void:
 func show_high_score(high_score: int) -> void:
 	$Center/Items/HighScore.text = "High Score: %d" % high_score
 
-# There's nothing to resume if the last world is missing or dead.
-func set_resume_enabled(enabled: bool) -> void:
-	$Center/Items/WorldButtons/ResumeButton.disabled = not enabled
+# The resume button is disabled unless this is called, because there's nothing to
+# resume if the last world is missing or dead.
+func show_world_to_resume(world_name: String, score: int) -> void:
+	var button = $Center/Items/WorldButtons/ResumeButton
+	button.disabled = false
+	# The theme only greys out a button's own text, so its labels start faded.
+	button.get_node("Lines").modulate.a = 1.0
+	button.get_node("Lines/World").show()
+	button.get_node("Lines/World/Name").text = world_name
+	button.get_node("Lines/World/Score").text = "Score: %d" % score

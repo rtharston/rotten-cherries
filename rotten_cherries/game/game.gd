@@ -1,7 +1,8 @@
 extends Node2D
 
 # One playthrough of a world, until the creature dies. It continues from where
-# the world was last saved, and saves it again when leaving or closing the game.
+# the world was last saved. It saves again every so often (see AutosaveTimer), and
+# when pausing, leaving or closing the game.
 
 signal exit_requested
 signal score_changed(new_score: int)
@@ -54,9 +55,11 @@ func _ready() -> void:
 	pause_menu.resume_pressed.connect(resume)
 	pause_menu.exit_pressed.connect(exit)
 	game_over_screen.exit_pressed.connect(exit)
+	$AutosaveTimer.timeout.connect(save_world)
 
 	creature.position = location.get_start_position()
 	load_world()
+	pause_menu.show_world_name(SaveData.get_world_name(world_id))
 	hud.set_score(score)
 	hud.set_health(creature.health)
 
@@ -83,6 +86,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func pause() -> void:
 	get_tree().paused = true
 	pause_menu.show()
+	save_world()
 
 func resume() -> void:
 	pause_menu.hide()
@@ -153,6 +157,7 @@ func _on_fireball_removed() -> void:
 	active_fireballs -= 1
 
 func _on_creature_died() -> void:
+	$AutosaveTimer.stop()
 	SaveData.mark_world_dead(world_id)
 	save_world()
 	game_over_screen.show_score(score, SaveData.load_high_score())

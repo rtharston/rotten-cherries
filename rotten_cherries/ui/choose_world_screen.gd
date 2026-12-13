@@ -26,12 +26,12 @@ func _ready() -> void:
 		add_world_button(world_id)
 	_on_show_dead_toggled(show_dead.button_pressed)
 
-# Living worlds come first, and each group is sorted by name.
+# Living worlds come first, and each group starts with the last one played.
 func _comes_before(a: String, b: String) -> bool:
 	var a_is_dead = SaveData.is_world_dead(a)
 	if a_is_dead != SaveData.is_world_dead(b):
 		return not a_is_dead
-	return SaveData.get_world_name(a).naturalnocasecmp_to(SaveData.get_world_name(b)) < 0
+	return SaveData.get_last_played(a) > SaveData.get_last_played(b)
 
 func add_world_button(world_id: String) -> void:
 	var button = WORLD_BUTTON_SCENE.instantiate()

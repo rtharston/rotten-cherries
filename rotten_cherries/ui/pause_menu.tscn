@@ -34,6 +34,12 @@ layout_mode = 2
 text = "Paused"
 horizontal_alignment = 1
 
+[node name="WorldName" type="Label" parent="Center/Items" unique_id=1552841134]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "World name"
+horizontal_alignment = 1
+
 [node name="ResumeButton" type="Button" parent="Center/Items" unique_id=1495390027]
 custom_minimum_size = Vector2(278, 120)
 layout_mode = 2

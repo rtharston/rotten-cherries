@@ -11,6 +11,9 @@ extends RefCounted
 # The high score is outside the worlds so it survives a world being deleted.
 # A world with no state.dat is brand new. Dead worlds keep theirs,
 # so how they ended isn't lost.
+#
+# Files are written under a temporary name and then swapped in, so if the game
+# stops in the middle of saving, the last good save is still there.
 
 const HIGH_SCORE_PATH = "user://high_score.cfg"
 const SETTINGS_PATH = "user://settings.cfg"
@@ -29,13 +32,28 @@ static func record_score(score: int) -> void:
 		return
 	var config := ConfigFile.new()
 	config.set_value("scores", "high_score", score)
-	_check(config.save(HIGH_SCORE_PATH), HIGH_SCORE_PATH)
+	_save_config(config, HIGH_SCORE_PATH)
 
+# Call this whenever a world is loaded.
 static func save_last_world(world_id: String) -> void:
 	var config := ConfigFile.new()
 	config.load(SETTINGS_PATH)  # Keep any other settings.
 	config.set_value("worlds", "last_world", world_id)
-	_check(config.save(SETTINGS_PATH), SETTINGS_PATH)
+	_save_config(config, SETTINGS_PATH)
+
+	var path := _world_file(world_id, "world.cfg")
+	var world_config := ConfigFile.new()
+	world_config.load(path)  # Keep the other facts about the world.
+	world_config.set_value("world", "last_played", Time.get_unix_time_from_system())
+	_save_config(world_config, path)
+
+# When the world was last loaded, in seconds since 1970. Worlds from before this
+# was tracked use the time their file last changed.
+static func get_last_played(world_id: String) -> float:
+	var path := _world_file(world_id, "world.cfg")
+	var config := ConfigFile.new()
+	config.load(path)
+	return config.get_value("world", "last_played", FileAccess.get_modified_time(path))
 
 # The most recently loaded world, or "" if it's missing or dead.
 static func get_world_to_resume() -> String:
@@ -75,7 +93,7 @@ static func create_world(world_name: String) -> String:
 	config.set_value("world", "version", WORLD_VERSION)
 	config.set_value("world", "name", world_name)
 	config.set_value("world", "created", Time.get_datetime_string_from_system(true))
-	_check(config.save(path), path)
+	_save_config(config, path)
 	return world_id
 
 # The creature died here. Everything about the world is kept.
@@ -84,7 +102,7 @@ static func mark_world_dead(world_id: String) -> void:
 	var config := ConfigFile.new()
 	config.load(path)  # Keep the other facts about the world.
 	config.set_value("world", "is_dead", true)
-	_check(config.save(path), path)
+	_save_config(config, path)
 
 static func is_world_dead(world_id: String) -> bool:
 	var config := ConfigFile.new()
@@ -93,12 +111,16 @@ static func is_world_dead(world_id: String) -> bool:
 
 static func save_world_state(world_id: String, state: Dictionary) -> void:
 	var path := _world_file(world_id, "state.dat")
-	var file := FileAccess.open(path, FileAccess.WRITE)
+	var file := FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if file == null:
 		_check(FileAccess.get_open_error(), path)
 		return
-	file.store_var(state)
+	var stored := file.store_var(state)
 	file.close()
+	if stored:
+		_swap_in(path)
+	else:
+		_check(ERR_FILE_CANT_WRITE, path)
 
 static func save_world_stats(world_id: String, stats: Dictionary) -> void:
 	var path := _world_file(world_id, "world.cfg")
@@ -106,7 +128,7 @@ static func save_world_stats(world_id: String, stats: Dictionary) -> void:
 	config.load(path)  # Keep the other facts about the world.
 	for stat in stats:
 		config.set_value("stats", stat, stats[stat])
-	_check(config.save(path), path)
+	_save_config(config, path)
 
 # Only has the stats that were saved, so a new world's is empty.
 static func load_world_stats(world_id: String) -> Dictionary:
@@ -132,6 +154,17 @@ static func load_world_state(world_id: String) -> Dictionary:
 
 static func _world_file(world_id: String, file_name: String) -> String:
 	return WORLDS_DIR.path_join(world_id).path_join(file_name)
+
+static func _save_config(config: ConfigFile, path: String) -> void:
+	var error := config.save(path + ".tmp")
+	if error == OK:
+		_swap_in(path)
+	else:
+		_check(error, path)
+
+# Replace a file with the finished temporary one.
+static func _swap_in(path: String) -> void:
+	_check(DirAccess.rename_absolute(path + ".tmp", path), path)
 
 static func _check(error: Error, path: String) -> void:
 	if error != OK:
