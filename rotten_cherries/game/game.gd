@@ -69,7 +69,16 @@ func _ready() -> void:
 	hud.set_score(score)
 	hud.set_health(creature.health)
 
+# Show the world without anything happening in it, for behind the start screen.
+# Call this before adding the game to the tree.
+func freeze() -> void:
+	process_mode = PROCESS_MODE_DISABLED
+	$HUD.hide()
+
 func _notification(what: int) -> void:
+	# Nothing changes in a frozen world, so there's nothing to save.
+	if process_mode == PROCESS_MODE_DISABLED:
+		return
 	match what:
 		# The window is closing, or Android's back button is closing the app.
 		# Phones can also close an app without warning once it's in the
@@ -121,6 +130,9 @@ func load_world() -> void:
 	creature.health = state.get("health", creature.health)
 	location.restore_collectibles(state.get("collectibles", []))
 	stats.merge(SaveData.load_world_stats(world_id), true)
+	if state.is_empty():
+		# Save a new world right away, so its items are the same next time.
+		save_world()
 
 func can_fire() -> bool:
 	return active_fireballs < creature.max_fireballs

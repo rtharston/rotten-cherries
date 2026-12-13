@@ -19,9 +19,14 @@ func show_start_screen() -> void:
 	var world_to_resume = SaveData.get_world_to_resume()
 	if world_to_resume != "":
 		start_screen.resume_pressed.connect(start_game.bind(world_to_resume))
+		# This copy is only for looking at. Resuming loads the world again.
+		var frozen_game = GAME_SCENE.instantiate()
+		frozen_game.world_id = world_to_resume
+		frozen_game.freeze()
 		start_screen.show_world_to_resume(
 			SaveData.get_world_name(world_to_resume),
-			SaveData.load_world_state(world_to_resume).get("score", 0))
+			SaveData.load_world_state(world_to_resume).get("score", 0),
+			frozen_game)
 	start_screen.choose_world_pressed.connect(show_choose_world_screen)
 	start_screen.show_high_score(SaveData.load_high_score())
 	switch_to(start_screen)
