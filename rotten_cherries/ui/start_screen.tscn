@@ -2,18 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://bao1r6guy021h" path="res://creature/creature.png" id="creature"]
 [ext_resource type="Script" uid="uid://b20tcith20pun" path="res://ui/start_screen.gd" id="script"]
+[ext_resource type="PackedScene" path="res://locations/background.tscn" id="background_scene"]
 [ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
 
 [node name="StartScreen" type="CanvasLayer" unique_id=214996989]
 layer = 3
 script = ExtResource("script")
 
-[node name="Background" type="ColorRect" parent="." unique_id=725768714]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Background" parent="." unique_id=725768714 instance=ExtResource("background_scene")]
 
 [node name="Center" type="CenterContainer" parent="." unique_id=92361100]
 anchors_preset = 15
