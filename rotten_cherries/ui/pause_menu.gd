@@ -5,10 +5,12 @@ extends CanvasLayer
 
 signal resume_pressed
 signal restart_pressed
+signal exit_pressed
 
 func _ready() -> void:
 	$Center/Items/ResumeButton.pressed.connect(resume_pressed.emit)
 	$Center/Items/RestartButton.pressed.connect(restart_pressed.emit)
+	$Center/Items/ExitButton.pressed.connect(exit_pressed.emit)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

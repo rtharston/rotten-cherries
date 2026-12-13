@@ -3,8 +3,8 @@ extends RefCounted
 # Reads and writes everything that's kept between sessions:
 #
 #   user://high_score.cfg          the best score from any world
-#   user://worlds/<id>/world.cfg   facts about the world, like if it's dead, and
-#                                  its stats
+#   user://worlds/<id>/world.cfg   facts about the world, like its name and if
+#                                  it's dead, and its stats
 #   user://worlds/<id>/state.dat   how things were when it was last played
 #
 # The high score is outside the worlds so it survives a world being deleted.
@@ -35,13 +35,35 @@ static func get_world_ids() -> PackedStringArray:
 		return []
 	return DirAccess.get_directories_at(WORLDS_DIR)
 
-# Makes a new world and returns its ID.
-static func create_world() -> String:
+static func get_living_world_ids() -> Array[String]:
+	var living: Array[String] = []
+	for world_id in get_world_ids():
+		if not is_world_dead(world_id):
+			living.append(world_id)
+	return living
+
+# Worlds made before worlds had names go by their ID.
+static func get_world_name(world_id: String) -> String:
+	var config := ConfigFile.new()
+	config.load(_world_file(world_id, "world.cfg"))
+	return config.get_value("world", "name", "World " + world_id)
+
+# Dead worlds count too, so there's no mix-up if they can be revisited someday.
+# Names that only differ in upper and lower case are treated as the same.
+static func is_world_name_taken(world_name: String) -> bool:
+	for world_id in get_world_ids():
+		if get_world_name(world_id).to_lower() == world_name.to_lower():
+			return true
+	return false
+
+# Makes a new world and returns its ID. Check that the name isn't taken first.
+static func create_world(world_name: String) -> String:
 	var world_id := "%08x" % randi()
 	var path := _world_file(world_id, "world.cfg")
 	_check(DirAccess.make_dir_recursive_absolute(path.get_base_dir()), path)
 	var config := ConfigFile.new()
 	config.set_value("world", "version", WORLD_VERSION)
+	config.set_value("world", "name", world_name)
 	config.set_value("world", "created", Time.get_datetime_string_from_system(true))
 	_check(config.save(path), path)
 	return world_id

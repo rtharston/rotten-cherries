@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d3irre4au1hx3"]
+
+[ext_resource type="Script" uid="uid://bn5owubfcvbms" path="res://ui/choose_world_screen.gd" id="script"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
+
+[node name="ChooseWorldScreen" type="CanvasLayer" unique_id=1158981591]
+layer = 3
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=647965440]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=962649666]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="Items" type="VBoxContainer" parent="Margin" unique_id=1465295272]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Margin/Items" unique_id=1989850215]
+layout_mode = 2
+text = "Choose World"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Items" unique_id=1895949195]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 20
+
+[node name="Worlds" type="VBoxContainer" parent="Margin/Items/Scroll" unique_id=123984392]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Items" unique_id=1397345742]
+custom_minimum_size = Vector2(278, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

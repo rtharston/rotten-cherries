@@ -45,3 +45,9 @@ custom_minimum_size = Vector2(278, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Restart"
+
+[node name="ExitButton" type="Button" parent="Center/Items" unique_id=172276612]
+custom_minimum_size = Vector2(278, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Exit"

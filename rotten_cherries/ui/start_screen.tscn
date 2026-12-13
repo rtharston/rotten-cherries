@@ -36,21 +36,20 @@ texture = ExtResource("creature")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StartRow" type="HBoxContainer" parent="Center/Items" unique_id=1720394586]
+[node name="WorldButtons" type="HBoxContainer" parent="Center/Items" unique_id=1720394586]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 24
 
-[node name="StartButton" type="Button" parent="Center/Items/StartRow" unique_id=168044191]
-custom_minimum_size = Vector2(278, 120)
+[node name="CreateButton" type="Button" parent="Center/Items/WorldButtons" unique_id=168044191]
+custom_minimum_size = Vector2(340, 120)
 layout_mode = 2
-text = "Start"
+text = "Create World"
 
-[node name="CurrentScore" type="Label" parent="Center/Items/StartRow" unique_id=904417263]
-visible = false
+[node name="ChooseButton" type="Button" parent="Center/Items/WorldButtons" unique_id=1253930424]
+custom_minimum_size = Vector2(340, 120)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Score: 0"
+text = "Choose World"
 
 [node name="HighScore" type="Label" parent="Center/Items" unique_id=1159620437]
 layout_mode = 2

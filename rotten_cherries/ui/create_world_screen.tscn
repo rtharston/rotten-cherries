@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://upu8yeiurnqx"]
+
+[ext_resource type="Script" uid="uid://bos1eaysjg30i" path="res://ui/create_world_screen.gd" id="script"]
+[ext_resource type="Theme" uid="uid://dbmtntd44ckp4" path="res://ui/menu_theme.tres" id="theme"]
+
+[node name="CreateWorldScreen" type="CanvasLayer" unique_id=171118300]
+layer = 3
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1748407284]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="VBoxContainer" parent="." unique_id=927437645]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+grow_horizontal = 2
+theme = ExtResource("theme")
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Items" unique_id=774196979]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Name Your World"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Items" unique_id=1699613310]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="Items/Row" unique_id=1397409588]
+custom_minimum_size = Vector2(180, 100)
+layout_mode = 2
+text = "Back"
+
+[node name="NameEdit" type="LineEdit" parent="Items/Row" unique_id=255050714]
+custom_minimum_size = Vector2(520, 100)
+layout_mode = 2
+placeholder_text = "World name"
+max_length = 20
+keep_editing_on_text_submit = true
+
+[node name="CreateButton" type="Button" parent="Items/Row" unique_id=1450532031]
+custom_minimum_size = Vector2(180, 100)
+layout_mode = 2
+disabled = true
+text = "Create"
+
+[node name="Message" type="Label" parent="Items" unique_id=1030700774]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1

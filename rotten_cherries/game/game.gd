@@ -1,9 +1,12 @@
 extends Node2D
 
 # One playthrough of a world, until the creature dies. It continues from where
-# the world was last saved, and saves it again when the game is closing.
+# the world was last saved, and saves it again when leaving or closing the game.
 
 signal restart_requested
+signal exit_requested
+# The creature died, so this world is finished and the player wants another.
+signal create_world_requested
 signal score_changed(new_score: int)
 
 const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
@@ -53,7 +56,8 @@ func _ready() -> void:
 	hud.pause_pressed.connect(pause)
 	pause_menu.resume_pressed.connect(resume)
 	pause_menu.restart_pressed.connect(restart)
-	game_over_screen.restart_pressed.connect(restart_requested.emit)
+	pause_menu.exit_pressed.connect(exit)
+	game_over_screen.create_world_pressed.connect(create_world_requested.emit)
 
 	creature.position = location.get_start_position()
 	load_world()
@@ -72,7 +76,7 @@ func _process(delta: float) -> void:
 	if creature.health > 0:
 		stats.seconds_played += delta
 	elif Input.is_action_just_pressed("restart"):
-		restart_requested.emit()
+		create_world_requested.emit()
 
 # The pause menu listens for the same key to resume, because this script is
 # frozen while the game is paused.
@@ -94,6 +98,11 @@ func resume() -> void:
 func restart() -> void:
 	SaveData.reset_world(world_id)
 	restart_requested.emit()
+
+# Leave this world, to come back to later.
+func exit() -> void:
+	save_world()
+	exit_requested.emit()
 
 func save_world() -> void:
 	SaveData.save_world_state(world_id, {
