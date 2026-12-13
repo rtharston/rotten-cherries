@@ -43,6 +43,13 @@ var active_fireballs: int = 0:
 		active_fireballs = value
 		hud.set_fire_button_enabled(can_fire())
 
+# This runs before the creature enters the tree, which is when it has to be put in
+# place. If it's moved afterwards, the physics engine can think it's still at its
+# old position for a moment, and collect an item that's there.
+func _enter_tree() -> void:
+	var state = SaveData.load_world_state(world_id)
+	$Creature.position = state.get("creature_position", $Orchard.get_start_position())
+
 func _ready() -> void:
 	score_changed.connect(hud.set_score)
 	creature.health_changed.connect(hud.set_health)
@@ -57,7 +64,6 @@ func _ready() -> void:
 	game_over_screen.exit_pressed.connect(exit)
 	$AutosaveTimer.timeout.connect(save_world)
 
-	creature.position = location.get_start_position()
 	load_world()
 	pause_menu.show_world_name(SaveData.get_world_name(world_id))
 	hud.set_score(score)
@@ -107,12 +113,12 @@ func save_world() -> void:
 	SaveData.save_world_stats(world_id, stats)
 	SaveData.record_score(score)
 
-# Anything missing from the save stays how a new world would have it.
+# Anything missing from the save stays how a new world would have it. The creature's
+# position is loaded in _enter_tree().
 func load_world() -> void:
 	var state = SaveData.load_world_state(world_id)
 	score = state.get("score", score)
 	creature.health = state.get("health", creature.health)
-	creature.position = state.get("creature_position", creature.position)
 	location.restore_collectibles(state.get("collectibles", []))
 	stats.merge(SaveData.load_world_stats(world_id), true)
 
