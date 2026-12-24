@@ -7,6 +7,8 @@ signal resume_pressed
 signal exit_pressed
 # An item's action button, like Eat. The key is which kind, like "CHERRY".
 signal action_pressed(action: String, key: String)
+# The Drop button, which every item has.
+signal drop_pressed(key: String)
 
 @onready var list = $Center/Columns/Inventory/Scroll/List
 @onready var actions = $Center/Columns/Inventory/Actions
@@ -77,17 +79,22 @@ func _select(item) -> void:
 	selected_key = item.get_key()
 	_show_actions(item)
 
-# A button for each thing that can be done with the selected item.
+# A button to drop the selected item, then one for each thing that can be done
+# with it.
 func _show_actions(item) -> void:
 	_remove_children(actions)
 	if item == null:
 		return
+	_add_button("Drop", drop_pressed.emit.bind(selected_key))
 	for action in item.get_actions():
-		var button := Button.new()
-		button.text = item.get_action(action).title
-		button.custom_minimum_size = Vector2(200, 80)
-		button.pressed.connect(action_pressed.emit.bind(action, selected_key))
-		actions.add_child(button)
+		_add_button(item.get_action(action).title, action_pressed.emit.bind(action, selected_key))
+
+func _add_button(text: String, when_pressed: Callable) -> void:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(170, 80)
+	button.pressed.connect(when_pressed)
+	actions.add_child(button)
 
 func _remove_children(node: Node) -> void:
 	for child in node.get_children():

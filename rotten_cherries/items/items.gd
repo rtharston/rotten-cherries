@@ -163,6 +163,8 @@ static func _read_action(config: ConfigFile, section: String, problems: PackedSt
 		found.append("[%s] has no working [%s] to go with it." % [section, target])
 	if RegEx.create_from_string("^[a-z0-9_]+$").search(action) == null:
 		found.append("[%s] needs an action name in small letters, numbers and _." % section)
+	if action == "drop":
+		found.append("[%s] can't be an action, since every item has a Drop button." % section)
 	var keys := config.get_section_keys(section) if config.has_section(section) else PackedStringArray()
 	var title = _default_name(action)
 	var effects := {}

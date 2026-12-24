@@ -22,6 +22,11 @@ effects, like `nourish=1`. New actions need no code. A new effect goes in
 `Items.EFFECTS` and `_apply_effect()` in `game/game.gd`. Actions are counted in
 `stats.items_used` as `ID:STATE.action`.
 
+Every carried item can also be **dropped**, which puts it back in the world as a
+pickup worth no points. A dropped pickup is removed when it's gone, where the
+others are replaced by a new one. Drops are counted in `stats.items_dropped`,
+and picking one up again counts as collecting it.
+
 Not every item has to be a pickup, and things that can't be collected, like
 enemies, are neither.
 

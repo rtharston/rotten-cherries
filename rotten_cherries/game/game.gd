@@ -38,6 +38,7 @@ var stats = {
 	items_hit = {},  # The same, for items hit by fireballs.
 	items_changed = {},  # Changed state while carried, by what they became.
 	items_used = {},  # By item and action, like "CHERRY.eat".
+	items_dropped = {},  # How many of each item, by ID.
 	health_healed = 0,
 	fireballs_fired = 0,
 	damage_taken = 0,
@@ -70,6 +71,7 @@ func _ready() -> void:
 	pause_menu.resume_pressed.connect(resume)
 	pause_menu.exit_pressed.connect(exit)
 	pause_menu.action_pressed.connect(_on_item_action)
+	pause_menu.drop_pressed.connect(_on_item_drop)
 	game_over_screen.exit_pressed.connect(exit)
 	$AutosaveTimer.timeout.connect(save_world)
 
@@ -184,6 +186,16 @@ func _on_item_action(action: String, key: String) -> void:
 				return  # Dying has already saved the world.
 	pause_menu.show_inventory(inventory.get_stacks())
 	# Save now, since the autosave doesn't run while paused.
+	save_world()
+
+# The Drop button was pressed for a carried item.
+func _on_item_drop(key: String) -> void:
+	var item := inventory.take(key)
+	if item == null:
+		return
+	location.drop_item(item, creature.position, creature.facing_direction)
+	_count_item(stats.items_dropped, key)
+	pause_menu.show_inventory(inventory.get_stacks())
 	save_world()
 
 func _apply_effect(effect: String, amount: int) -> void:

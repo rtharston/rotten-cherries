@@ -17,6 +17,9 @@ const DISPLAY_SIZE = 45.0
 var item := Item.new()
 # Where it is, from places.cfg, which affects how fast it changes state.
 var place := Places.GROUND
+# The creature put this here from its inventory. It's worth no points, and isn't
+# replaced by another when it's gone.
+var was_dropped := false
 
 @onready var screen_size := get_viewport_rect().size
 @onready var sprite: Sprite2D = $Sprite2D
@@ -47,10 +50,13 @@ func randomize_position() -> void:
 func get_state() -> Dictionary:
 	var state := item.to_save()
 	state.position = position
+	if was_dropped:
+		state.was_dropped = true
 	return state
 
 func restore_state(state: Dictionary) -> void:
 	item = Item.from_save(state)
+	was_dropped = state.get("was_dropped", false)
 	# The screen may be smaller than when this was saved, so keep it reachable.
 	position = state.position.clamp(Vector2.ZERO, screen_size)
 	_update_texture()
@@ -63,7 +69,7 @@ func _update_texture() -> void:
 	collision_shape.shape.size = texture_size * sprite.scale
 
 func _on_creature_entered(_body: Node2D) -> void:
-	collected.emit(item.get_points(), item.get_touch_damage())
+	collected.emit(0 if was_dropped else item.get_points(), item.get_touch_damage())
 
 func _on_fireball_entered(_area: Area2D) -> void:
 	hit_by_fireball.emit()
