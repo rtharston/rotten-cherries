@@ -11,7 +11,7 @@ A Godot 4.7 game, written in GDScript.
 
 The **inventory** (`inventory/inventory.gd`) holds the items being carried, each
 one separately so it keeps its own timers. Collecting a harmless item adds it.
-Anything that does damage, like a pinecone, hurts and is gone.
+Anything with `touch_damage`, like a pinecone, hurts and is gone.
 An item that changes state while carried stays in the inventory. The pause menu
 lists what's there, using each item's name. That's generated from the state and ID unless
 `items.cfg` gives a `name`.
@@ -129,3 +129,25 @@ Files are written under a `.tmp` name and then renamed over the old one, so an
 interrupted save leaves the last good one in place. Use `_save_config()` for
 config files. `world.cfg` holds several things written at different times, so
 load it before changing it.
+
+## Planned: event sections
+
+Not built yet. Revisit when working on the environment changes.
+
+An item's `touch_damage` happens on touch. The idea is for events like that to be
+sections like actions, using the same effects. The `on_` prefix means it happens by
+itself, and a section without it is a button.
+
+```ini
+[PINECONE.on_touch]
+damage=1
+
+; Hitting a stone with a fireball breaks off pebbles.
+[STONE.on_hit]
+gives="PEBBLE"
+```
+
+Still to work out:
+
+- Something to stop pebbles being spammed, like a timeout or health for the stone.
+- Whether an item is kept when collected. Today that's "it has no `touch_damage`".

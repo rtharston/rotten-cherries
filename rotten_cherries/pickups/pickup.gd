@@ -63,7 +63,7 @@ func _update_texture() -> void:
 	collision_shape.shape.size = texture_size * sprite.scale
 
 func _on_creature_entered(_body: Node2D) -> void:
-	collected.emit(item.get_points(), item.get_damage())
+	collected.emit(item.get_points(), item.get_touch_damage())
 
 func _on_fireball_entered(_area: Area2D) -> void:
 	hit_by_fireball.emit()

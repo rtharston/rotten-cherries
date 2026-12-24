@@ -3,7 +3,9 @@ extends RefCounted
 # Reads the list of items from items.cfg, which explains what each value means.
 
 const PATH = "res://items/items.cfg"
-const NUMBERS = ["points", "damage"]
+const NUMBERS = ["points"]
+# Damage done to the creature by touching the item. Optional, and 0 without it.
+const TOUCH_DAMAGE = "touch_damage"
 # What an action can be made of. Each effect in an action's section has a whole
 # number, and game.gd says what it does with it. They happen in this order.
 const HEAL = "heal"
@@ -32,7 +34,7 @@ static var _items := {}
 static func key_for(id: String, state: String) -> String:
 	return id if state == "" else id + SEPARATOR + state
 
-# The name, texture, points and damage of the item in that state.
+# The name, texture, points and touch_damage of the item in that state.
 static func get_values(id: String, state := "") -> Dictionary:
 	_load_if_needed()
 	return _items[id].states[state]
@@ -212,7 +214,7 @@ static func _default_name(section: String) -> String:
 static func _read_values(config: ConfigFile, section: String, extra_numbers: Array, found: PackedStringArray, other_keys := []) -> Dictionary:
 	var numbers := NUMBERS + extra_numbers
 	for key in config.get_section_keys(section):
-		if key != "name" and key != "texture" and key not in numbers and key not in other_keys:
+		if key != "name" and key != "texture" and key != TOUCH_DAMAGE and key not in numbers and key not in other_keys:
 			found.append("[%s] has an unknown value: %s" % [section, key])
 	var values := { actions = {} }
 	for key in numbers:
@@ -221,6 +223,11 @@ static func _read_values(config: ConfigFile, section: String, extra_numbers: Arr
 			values[key] = value
 		else:
 			found.append("[%s] needs %s to be a whole number, 0 or more." % [section, key])
+	var touch_damage = config.get_value(section, TOUCH_DAMAGE, 0)
+	if touch_damage is int and touch_damage >= 0:
+		values.touch_damage = touch_damage
+	else:
+		found.append("[%s] needs %s to be a whole number, 0 or more." % [section, TOUCH_DAMAGE])
 	var display_name = config.get_value(section, "name", _default_name(section))
 	if display_name is String and display_name != "":
 		values.name = display_name

@@ -48,8 +48,8 @@ func get_texture() -> Texture2D:
 func get_points() -> int:
 	return Items.get_values(id, state).points
 
-func get_damage() -> int:
-	return Items.get_values(id, state).damage
+func get_touch_damage() -> int:
+	return Items.get_values(id, state).touch_damage
 
 # The names of the actions this item has, like "eat".
 func get_actions() -> Array:
