@@ -8,24 +8,25 @@ const CHOOSE_WORLD_SCREEN_SCENE = preload("res://ui/choose_world_screen.tscn")
 const GAME_SCENE = preload("res://game/game.tscn")
 const SaveData = preload("res://save_data/save_data.gd")
 const Items = preload("res://items/items.gd")
+const Places = preload("res://items/places.gd")
 
 # Whichever screen is showing right now.
 var current_screen
 
 func _ready() -> void:
-	var problems = Items.load_items()
+	var problems = Items.load_items() + Places.load_places()
 	if problems.is_empty():
 		show_start_screen()
 	else:
 		show_problems(problems)
 
-# Stop here rather than play with missing items, which would change the items in
-# saved worlds.
+# Stop here rather than play with a broken config file, which could change the
+# items in saved worlds.
 func show_problems(problems: PackedStringArray) -> void:
 	for problem in problems:
 		push_error(problem)
 	var label := Label.new()
-	label.text = "Please fix items.cfg:\n\n" + "\n".join(problems)
+	label.text = "Please fix these config files:\n\n" + "\n".join(problems)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(label)
 	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 20)

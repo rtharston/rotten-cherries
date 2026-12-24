@@ -22,8 +22,15 @@ into something else, like a plank from a stick, is a new item with its own ID.
 An item in a state is named `ID:STATE`, like `CHERRY:ROTTEN`, both in
 `items.cfg` sections and in stats. A new state goes in `Items.STATES`.
 
-Exported builds only include `items.cfg` because it's in `include_filter` in
-`export_presets.cfg`. New export presets and new config files need it too.
+A state's section can give it a timer (`after_seconds`, `vary`).
+`items/places.cfg` says how fast each state's timer runs in each place, using the
+state's name as the key. Each item rolls its own time once and saves it with its
+progress, so it can move between places. So far only pickups advance timers, all
+on the `GROUND`. Anything else that holds items, like an inventory, needs to call
+`Item.advance()`.
+
+Exported builds only include `items.cfg` and `places.cfg` because they're in
+`include_filter` in `export_presets.cfg`. New export presets and new config files need it too.
 
 ## Track every new action
 

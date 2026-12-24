@@ -7,6 +7,7 @@ signal hit_by_fireball
 
 const Items = preload("res://items/items.gd")
 const Item = preload("res://items/item.gd")
+const Places = preload("res://items/places.gd")
 
 # The drawings are all different sizes, so each one is scaled to fit in a
 # square this many pixels wide, and its collision box is fitted to it.
@@ -16,6 +17,8 @@ const DISPLAY_SIZE = 45.0
 
 # Which item is lying here.
 var item := Item.new()
+# Where it is, from places.cfg, which affects how fast it changes state.
+var place := Places.GROUND
 
 @onready var screen_size := get_viewport_rect().size
 @onready var sprite: Sprite2D = $Sprite2D
@@ -29,6 +32,11 @@ func _ready() -> void:
 	# Every pickup needs its own shape, since each one is resized to fit its
 	# picture.
 	collision_shape.shape = RectangleShape2D.new()
+
+# This doesn't run while the game is paused, so nothing changes then.
+func _process(delta: float) -> void:
+	if item.advance(delta, place):
+		_update_texture()
 
 # Turn this into a "new" pickup of the given item, ready to be placed.
 func set_new_item(id: String) -> void:
