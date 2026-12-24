@@ -5,11 +5,12 @@ extends Node2D
 # get_start_position(), hide_pickups(), get_pickups_state() and
 # restore_pickups().
 
-signal item_collected(item_id: String, points: int, damage: int)
+signal item_collected(item: Item, points: int, damage: int)
 # An item was hit by a fireball.
 signal item_hit(item_id: String)
 
 const Items = preload("res://items/items.gd")
+const Item = preload("res://items/item.gd")
 
 # Every pickup inside the Pickups node works, however many there are.
 @onready var pickups = $Pickups
@@ -47,12 +48,12 @@ func respawn_pickup(pickup) -> void:
 	pickup.randomize_position()
 
 func _on_pickup_collected(points: int, damage: int, pickup) -> void:
-	# Respawning changes the item, so get the ID before that.
-	var item_id = pickup.item.get_key()
+	# Respawning gives the pickup a new item, so keep hold of this one.
+	var item = pickup.item
 	# Respawn first. If this kills the creature the world is saved right away,
 	# and the item that was just collected shouldn't be in the save.
 	respawn_pickup(pickup)
-	item_collected.emit(item_id, points, damage)
+	item_collected.emit(item, points, damage)
 
 func _on_pickup_hit_by_fireball(pickup) -> void:
 	var item_id = pickup.item.get_key()

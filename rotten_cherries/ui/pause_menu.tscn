@@ -25,28 +25,51 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
 
-[node name="Items" type="VBoxContainer" parent="Center" unique_id=417135293]
+[node name="Columns" type="HBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="Inventory" type="VBoxContainer" parent="Center/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Columns/Inventory"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Inventory"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Columns/Inventory"]
+custom_minimum_size = Vector2(360, 440)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Center/Columns/Inventory/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Items" type="VBoxContainer" parent="Center/Columns" unique_id=417135293]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="Center/Items" unique_id=1894665196]
+[node name="Title" type="Label" parent="Center/Columns/Items" unique_id=1894665196]
 layout_mode = 2
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="WorldName" type="Label" parent="Center/Items" unique_id=1552841134]
+[node name="WorldName" type="Label" parent="Center/Columns/Items" unique_id=1552841134]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "World name"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="Center/Items" unique_id=1495390027]
+[node name="ResumeButton" type="Button" parent="Center/Columns/Items" unique_id=1495390027]
 custom_minimum_size = Vector2(278, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Resume"
 
-[node name="ExitButton" type="Button" parent="Center/Items" unique_id=172276612]
+[node name="ExitButton" type="Button" parent="Center/Columns/Items" unique_id=172276612]
 custom_minimum_size = Vector2(278, 120)
 layout_mode = 2
 size_flags_horizontal = 4

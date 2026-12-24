@@ -24,10 +24,15 @@ static var _items := {}
 static func key_for(id: String, state: String) -> String:
 	return id if state == "" else id + SEPARATOR + state
 
-# The texture, points and damage of the item in that state.
+# The name, texture, points and damage of the item in that state.
 static func get_values(id: String, state := "") -> Dictionary:
 	_load_if_needed()
 	return _items[id].states[state]
+
+# Every item's ID, in the order of items.cfg.
+static func get_ids() -> Array:
+	_load_if_needed()
+	return _items.keys()
 
 static func has_item(id: String) -> bool:
 	_load_if_needed()
@@ -147,12 +152,20 @@ static func _read_trigger(config: ConfigFile, section: String, values: Dictionar
 	else:
 		found.append("[%s] needs vary to be a number from 0 up to, but not including, 1." % section)
 
-# Reads the texture and numbers of one section, adding any problems to found.
+# The name for a section without one: the state and then the ID, so
+# [CHERRY:ROTTEN] is "Rotten cherry".
+static func _default_name(section: String) -> String:
+	var words := Array(section.split(SEPARATOR))
+	words.reverse()
+	var text := " ".join(words).replace("_", " ").to_lower()
+	return text.left(1).to_upper() + text.substr(1)
+
+# Reads the name, texture and numbers of one section, adding any problems to found.
 # extra_numbers are the numbers this section needs besides NUMBERS.
 static func _read_values(config: ConfigFile, section: String, extra_numbers: Array, found: PackedStringArray, other_keys := []) -> Dictionary:
 	var numbers := NUMBERS + extra_numbers
 	for key in config.get_section_keys(section):
-		if key != "texture" and key not in numbers and key not in other_keys:
+		if key != "name" and key != "texture" and key not in numbers and key not in other_keys:
 			found.append("[%s] has an unknown value: %s" % [section, key])
 	var values := {}
 	for key in numbers:
@@ -161,6 +174,11 @@ static func _read_values(config: ConfigFile, section: String, extra_numbers: Arr
 			values[key] = value
 		else:
 			found.append("[%s] needs %s to be a whole number, 0 or more." % [section, key])
+	var display_name = config.get_value(section, "name", _default_name(section))
+	if display_name is String and display_name != "":
+		values.name = display_name
+	else:
+		found.append("[%s] needs name to be text in quotes, or to be left out." % section)
 	var texture_path = config.get_value(section, "texture", "")
 	if texture_path is String and ResourceLoader.exists(texture_path, "Texture2D"):
 		values.texture = load(texture_path)

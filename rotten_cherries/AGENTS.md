@@ -9,6 +9,13 @@ A Godot 4.7 game, written in GDScript.
 - A **pickup** (`pickups/pickup.gd`) is an item lying in the world. It holds an
   item and adds what only matters there, like position and collision.
 
+The **inventory** (`inventory/inventory.gd`) holds the items being carried, each
+one separately so it keeps its own timers. Collecting a harmless item adds it.
+Anything that does damage, like a pinecone or a rotten cherry, hurts and is gone.
+An item that changes state while carried stays in the inventory. The pause menu
+lists what's there, using each item's name. That's generated from the state and ID unless
+`items.cfg` gives a `name`.
+
 Not every item has to be a pickup, and things that can't be collected, like
 enemies, are neither.
 
@@ -25,8 +32,8 @@ An item in a state is named `ID:STATE`, like `CHERRY:ROTTEN`, both in
 A state's section can give it a timer (`after_seconds`, `vary`).
 `items/places.cfg` says how fast each state's timer runs in each place, using the
 state's name as the key. Each item rolls its own time once and saves it with its
-progress, so it can move between places. So far only pickups advance timers, all
-on the `GROUND`. Anything else that holds items, like an inventory, needs to call
+progress, so it can move between places. Pickups advance timers on the `GROUND`,
+and the inventory in `INVENTORY`. Anything else that holds items needs to call
 `Item.advance()`.
 
 Exported builds only include `items.cfg` and `places.cfg` because they're in
@@ -73,7 +80,7 @@ it survives a world being deleted.
 
 - **State** (`state.dat`) is how the world is now: score, health, creature
   position and pickups (saved as `collectibles`). Anything needed to resume goes
-  here, including things like an inventory.
+  here, including the inventory.
 - **Stats** (`world.cfg`) are totals over the life of the world. They only go
   up, so don't use one to hold something that can be spent or removed.
 

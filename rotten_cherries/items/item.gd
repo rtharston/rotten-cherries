@@ -39,6 +39,9 @@ func advance(seconds: float, place: String) -> bool:
 			return true
 	return false
 
+func get_display_name() -> String:
+	return Items.get_values(id, state).name
+
 func get_texture() -> Texture2D:
 	return Items.get_values(id, state).texture
 

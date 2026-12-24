@@ -9,6 +9,8 @@ signal score_changed(new_score: int)
 
 const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
 const SaveData = preload("res://save_data/save_data.gd")
+const Item = preload("res://items/item.gd")
+const Inventory = preload("res://inventory/inventory.gd")
 
 @onready var location = $Orchard
 @onready var creature = $Creature
@@ -19,6 +21,8 @@ const SaveData = preload("res://save_data/save_data.gd")
 
 # Which saved world this is. Set this before adding the game to the tree.
 var world_id: String
+
+var inventory := Inventory.new()
 
 var score = 0:
 	set(value):
@@ -31,6 +35,7 @@ var score = 0:
 var stats = {
 	items_collected = {},  # How many of each item, by ID.
 	items_hit = {},  # The same, for items hit by fireballs.
+	items_changed = {},  # Changed state while carried, by what they became.
 	fireballs_fired = 0,
 	damage_taken = 0,
 	distance_traveled = 0.0,  # In pixels.
@@ -89,6 +94,8 @@ func _notification(what: int) -> void:
 func _process(delta: float) -> void:
 	if creature.health > 0:
 		stats.seconds_played += delta
+		for item in inventory.advance(delta):
+			_count_item(stats.items_changed, item.get_key())
 
 # The pause menu listens for the same key to resume, because this script is
 # frozen while the game is paused.
@@ -100,6 +107,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # like the pause menu.
 func pause() -> void:
 	get_tree().paused = true
+	pause_menu.show_inventory(inventory.get_stacks())
 	pause_menu.show()
 	save_world()
 
@@ -119,6 +127,7 @@ func save_world() -> void:
 		creature_position = creature.position,
 		# Saved under this name since before they were called pickups.
 		collectibles = location.get_pickups_state(),
+		inventory = inventory.to_save(),
 	})
 	SaveData.save_world_stats(world_id, stats)
 	SaveData.record_score(score)
@@ -130,6 +139,7 @@ func load_world() -> void:
 	score = state.get("score", score)
 	creature.health = state.get("health", creature.health)
 	location.restore_pickups(state.get("collectibles", []))
+	inventory.restore(state.get("inventory", []))
 	stats.merge(SaveData.load_world_stats(world_id), true)
 	if state.is_empty():
 		# Save a new world right away, so its items are the same next time.
@@ -142,12 +152,16 @@ func clear_fireballs() -> void:
 	for fireball in fireballs.get_children():
 		fireball.queue_free()
 
-func _on_item_collected(item_id: String, points: int, damage: int) -> void:
+func _on_item_collected(item: Item, points: int, damage: int) -> void:
 	if creature.health == 0:
 		return
 	score += points
 	# Count these before the damage, because dying saves the world.
-	_count_item(stats.items_collected, item_id)
+	_count_item(stats.items_collected, item.get_key())
+	# Anything harmful does its damage and is gone. The rest is kept. Add it
+	# before the damage too, for the same reason.
+	if damage == 0:
+		inventory.add(item)
 	stats.damage_taken += mini(damage, creature.health)
 	creature.take_damage(damage)
 

@@ -5,8 +5,9 @@ extends RefCounted
 const Items = preload("res://items/items.gd")
 
 const PATH = "res://items/places.cfg"
-# Used by the code, so places.cfg has to have it.
+# Used by the code, so places.cfg has to have them.
 const GROUND = "GROUND"
+const INVENTORY = "INVENTORY"
 
 # Each place's speeds by state name. Filled in by load_places().
 static var _places := {}
@@ -41,6 +42,7 @@ static func load_places(path := PATH) -> PackedStringArray:
 			else:
 				problems.append("[%s] needs %s to be a number, 0 or more." % [place, state])
 
-	if not _places.has(GROUND):
-		problems.append("There has to be a [%s] place." % GROUND)
+	for place in [GROUND, INVENTORY]:
+		if not _places.has(place):
+			problems.append("There has to be a [%s] place." % place)
 	return problems
