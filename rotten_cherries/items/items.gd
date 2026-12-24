@@ -109,7 +109,7 @@ static func load_items(path := PATH) -> PackedStringArray:
 			_items[id].states[state] = values
 		problems.append_array(found)
 
-	# The game makes rotten cherries, so it needs both of these.
+	# An unknown rotten item loads as a rotten cherry, so both of these are needed.
 	if not _items.has(CHERRY_ID) or not _items[CHERRY_ID].states.has(ROTTEN):
 		problems.append("There has to be a working [%s] and [%s]." % [CHERRY_ID, key_for(CHERRY_ID, ROTTEN)])
 	if total_weight == 0:

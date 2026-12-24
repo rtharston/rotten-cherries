@@ -13,8 +13,6 @@ const Places = preload("res://items/places.gd")
 # square this many pixels wide, and its collision box is fitted to it.
 const DISPLAY_SIZE = 45.0
 
-@export var good_cherries_out_of_10 = 7
-
 # Which item is lying here.
 var item := Item.new()
 # Where it is, from places.cfg, which affects how fast it changes state.
@@ -40,9 +38,7 @@ func _process(delta: float) -> void:
 
 # Turn this into a "new" pickup of the given item, ready to be placed.
 func set_new_item(id: String) -> void:
-	# Only cherries can be found already rotten.
-	var is_rotten := id == Items.CHERRY_ID and randi_range(1, 10) > good_cherries_out_of_10
-	item = Item.new(id, Items.ROTTEN if is_rotten else "")
+	item = Item.new(id)
 	_update_texture()
 
 func randomize_position() -> void:
