@@ -5,6 +5,14 @@ extends CanvasLayer
 
 signal resume_pressed
 signal exit_pressed
+# An item's action button, like Eat. The key is which kind, like "CHERRY".
+signal action_pressed(action: String, key: String)
+
+@onready var list = $Center/Columns/Inventory/Scroll/List
+@onready var actions = $Center/Columns/Inventory/Actions
+
+# Which row is selected, or "" for none.
+var selected_key := ""
 
 func _ready() -> void:
 	$Center/Columns/Items/ResumeButton.pressed.connect(resume_pressed.emit)
@@ -12,29 +20,79 @@ func _ready() -> void:
 
 # Takes the stacks from Inventory.get_stacks().
 func show_inventory(stacks: Array) -> void:
-	var list = $Center/Columns/Inventory/Scroll/List
-	for row in list.get_children():
-		list.remove_child(row)
-		row.queue_free()
+	_remove_children(list)
 	if stacks.is_empty():
-		list.add_child(_make_label("Nothing yet"))
+		var label := Label.new()
+		label.text = "Nothing yet"
+		label.add_theme_font_size_override("font_size", 32)
+		list.add_child(label)
+	var group := ButtonGroup.new()
+	var selected_item = null
 	for stack in stacks:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
-		var icon := TextureRect.new()
-		icon.texture = stack.item.get_texture()
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(44, 44)
-		row.add_child(icon)
-		row.add_child(_make_label("%s × %d" % [stack.item.get_display_name(), stack.count]))
+		var key: String = stack.item.get_key()
+		var row := Button.new()
+		row.theme_type_variation = "InventoryRow"
+		_fill_row(row, stack.item.get_texture(), "%s × %d" % [stack.item.get_display_name(), stack.count])
+		row.custom_minimum_size = Vector2(0, 52)
+		# Lets a finger drag on a row scroll the list.
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.toggle_mode = true
+		row.button_group = group
+		if key == selected_key:
+			row.button_pressed = true
+			selected_item = stack.item
+		row.pressed.connect(_select.bind(stack.item))
 		list.add_child(row)
+	if selected_item == null:
+		selected_key = ""
+	_show_actions(selected_item)
 
-func _make_label(text: String) -> Label:
+# The pictures are different shapes, so each gets the same size square, which
+# keeps the names lined up.
+func _fill_row(row: Button, texture: Texture2D, text: String) -> void:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 16)
+	# Clicks and drags go to the row.
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	line.offset_left = 8
+	var icon := TextureRect.new()
+	icon.texture = texture
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(44, 44)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(icon)
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override("font_size", 32)
-	return label
+	line.add_child(label)
+	row.add_child(line)
+
+func clear_selection() -> void:
+	selected_key = ""
+
+func _select(item) -> void:
+	selected_key = item.get_key()
+	_show_actions(item)
+
+# A button for each thing that can be done with the selected item.
+func _show_actions(item) -> void:
+	_remove_children(actions)
+	if item == null:
+		return
+	for action in item.get_actions():
+		var button := Button.new()
+		button.text = action.capitalize()
+		button.custom_minimum_size = Vector2(200, 80)
+		button.pressed.connect(action_pressed.emit.bind(action, selected_key))
+		actions.add_child(button)
+
+func _remove_children(node: Node) -> void:
+	for child in node.get_children():
+		node.remove_child(child)
+		child.queue_free()
 
 func show_world_name(world_name: String) -> void:
 	$WorldName.text = world_name

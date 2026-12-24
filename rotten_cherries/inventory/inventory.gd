@@ -12,6 +12,17 @@ var _items := []
 func add(item: Item) -> void:
 	_items.append(item)
 
+# Remove one item of this kind, like "CHERRY:ROTTEN", and return it, or null if
+# there's none. It picks the one closest to changing state.
+func take(key: String) -> Item:
+	var best: Item = null
+	for item in _items:
+		if item.get_key() == key and (best == null or item.get_change_progress() > best.get_change_progress()):
+			best = item
+	if best != null:
+		_items.erase(best)
+	return best
+
 # Let time pass for everything carried. Returns the items that changed state.
 func advance(seconds: float) -> Array:
 	return _items.filter(func(item): return item.advance(seconds, Places.INVENTORY))

@@ -53,7 +53,7 @@ theme_override_font_sizes/font_size = 40
 text = "Inventory"
 
 [node name="Scroll" type="ScrollContainer" parent="Center/Columns/Inventory"]
-custom_minimum_size = Vector2(360, 440)
+custom_minimum_size = Vector2(360, 340)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
@@ -61,6 +61,11 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
+
+[node name="Actions" type="HBoxContainer" parent="Center/Columns/Inventory"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 16
 
 [node name="Items" type="VBoxContainer" parent="Center/Columns" unique_id=417135293]
 layout_mode = 2

@@ -66,6 +66,7 @@ func _ready() -> void:
 	hud.pause_pressed.connect(pause)
 	pause_menu.resume_pressed.connect(resume)
 	pause_menu.exit_pressed.connect(exit)
+	pause_menu.action_pressed.connect(_on_item_action)
 	game_over_screen.exit_pressed.connect(exit)
 	$AutosaveTimer.timeout.connect(save_world)
 
@@ -107,6 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # like the pause menu.
 func pause() -> void:
 	get_tree().paused = true
+	pause_menu.clear_selection()
 	pause_menu.show_inventory(inventory.get_stacks())
 	pause_menu.show()
 	save_world()
@@ -164,6 +166,15 @@ func _on_item_collected(item: Item, points: int, damage: int) -> void:
 		inventory.add(item)
 	stats.damage_taken += mini(damage, creature.health)
 	creature.take_damage(damage)
+
+# An action button was pressed for a carried item, from the pause menu. Each
+# action says here what it does.
+func _on_item_action(_action: String, key: String) -> void:
+	if inventory.take(key) == null:
+		return
+	pause_menu.show_inventory(inventory.get_stacks())
+	# Save now, since the autosave doesn't run while paused.
+	save_world()
 
 func _on_item_hit(item_id: String) -> void:
 	_count_item(stats.items_hit, item_id)

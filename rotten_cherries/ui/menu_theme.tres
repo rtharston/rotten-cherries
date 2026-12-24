@@ -27,6 +27,15 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.6, 0.45, 0.33, 1)
 
+[sub_resource type="StyleBoxEmpty" id="row_normal"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+
+[sub_resource type="StyleBoxFlat" id="row_selected"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.6, 0.45, 0.33, 0.35)
+
 [resource]
 Button/colors/font_color = Color(0.15, 0.13, 0.12, 1)
 Button/colors/font_disabled_color = Color(0.15, 0.13, 0.12, 0.4)
@@ -46,6 +55,12 @@ CheckBox/styles/hover = SubResource("checkbox")
 CheckBox/styles/hover_pressed = SubResource("checkbox")
 CheckBox/styles/normal = SubResource("checkbox")
 CheckBox/styles/pressed = SubResource("checkbox")
+InventoryRow/base_type = &"Button"
+InventoryRow/styles/disabled = SubResource("row_normal")
+InventoryRow/styles/hover = SubResource("row_normal")
+InventoryRow/styles/hover_pressed = SubResource("row_selected")
+InventoryRow/styles/normal = SubResource("row_normal")
+InventoryRow/styles/pressed = SubResource("row_selected")
 Label/colors/font_color = Color(0.15, 0.13, 0.12, 1)
 Label/font_sizes/font_size = 64
 LineEdit/colors/caret_color = Color(0.15, 0.13, 0.12, 1)

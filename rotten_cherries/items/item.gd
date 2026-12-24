@@ -51,6 +51,21 @@ func get_points() -> int:
 func get_damage() -> int:
 	return Items.get_values(id, state).damage
 
+# The actions from Items.ACTIONS that this item has.
+func get_actions() -> Array:
+	var values := Items.get_values(id, state)
+	return Items.ACTIONS.filter(func(action): return values.has(action))
+
+func get_action_value(action: String) -> int:
+	return Items.get_values(id, state)[action]
+
+# How close it is to changing state: 0 is not at all, or it never will.
+func get_change_progress() -> float:
+	var progress := 0.0
+	for timer in timers.values():
+		progress = maxf(progress, timer.elapsed / timer.after)
+	return progress
+
 # Like CHERRY or CHERRY:ROTTEN. Stats count items by this.
 func get_key() -> String:
 	return Items.key_for(id, state)

@@ -4,6 +4,9 @@ extends RefCounted
 
 const PATH = "res://items/items.cfg"
 const NUMBERS = ["points", "damage"]
+# Things that can be done with a carried item, each optional. The value in
+# items.cfg is a number, and game.gd says what each action does with it.
+const ACTIONS = []
 # A state's section can also say what makes a normal item change into it. So far
 # that's only a timer: after_seconds, and vary to make it random.
 const TRIGGER_KEYS = ["after_seconds", "vary"]
@@ -165,7 +168,7 @@ static func _default_name(section: String) -> String:
 static func _read_values(config: ConfigFile, section: String, extra_numbers: Array, found: PackedStringArray, other_keys := []) -> Dictionary:
 	var numbers := NUMBERS + extra_numbers
 	for key in config.get_section_keys(section):
-		if key != "name" and key != "texture" and key not in numbers and key not in other_keys:
+		if key != "name" and key != "texture" and key not in numbers and key not in ACTIONS and key not in other_keys:
 			found.append("[%s] has an unknown value: %s" % [section, key])
 	var values := {}
 	for key in numbers:
@@ -174,6 +177,13 @@ static func _read_values(config: ConfigFile, section: String, extra_numbers: Arr
 			values[key] = value
 		else:
 			found.append("[%s] needs %s to be a whole number, 0 or more." % [section, key])
+	for action in ACTIONS:
+		if config.has_section_key(section, action):
+			var value = config.get_value(section, action)
+			if value is int:
+				values[action] = value
+			else:
+				found.append("[%s] needs %s to be a whole number." % [section, action])
 	var display_name = config.get_value(section, "name", _default_name(section))
 	if display_name is String and display_name != "":
 		values.name = display_name

@@ -16,6 +16,11 @@ An item that changes state while carried stays in the inventory. The pause menu
 lists what's there, using each item's name. That's generated from the state and ID unless
 `items.cfg` gives a `name`.
 
+An item can have **actions**, done from the inventory, each using up one item. A
+section in `items.cfg` gets one by giving it a number under the action's name. To add an
+action, add it to `Items.ACTIONS`, say what it does in `_on_item_action()` in
+`game/game.gd`, and count it. Its button is made automatically.
+
 Not every item has to be a pickup, and things that can't be collected, like
 enemies, are neither.
 
