@@ -10,6 +10,7 @@ signal score_changed(new_score: int)
 const FIREBALL_SCENE = preload("res://fireball/fireball.tscn")
 const SaveData = preload("res://save_data/save_data.gd")
 const Item = preload("res://items/item.gd")
+const Items = preload("res://items/items.gd")
 const Inventory = preload("res://inventory/inventory.gd")
 
 @onready var location = $Orchard
@@ -36,6 +37,8 @@ var stats = {
 	items_collected = {},  # How many of each item, by ID.
 	items_hit = {},  # The same, for items hit by fireballs.
 	items_changed = {},  # Changed state while carried, by what they became.
+	items_eaten = {},  # How many of each item, by ID.
+	health_healed = 0,
 	fireballs_fired = 0,
 	damage_taken = 0,
 	distance_traveled = 0.0,  # In pixels.
@@ -167,14 +170,33 @@ func _on_item_collected(item: Item, points: int, damage: int) -> void:
 	stats.damage_taken += mini(damage, creature.health)
 	creature.take_damage(damage)
 
-# An action button was pressed for a carried item, from the pause menu. Each
-# action says here what it does.
-func _on_item_action(_action: String, key: String) -> void:
-	if inventory.take(key) == null:
+# An action button was pressed for a carried item, from the pause menu.
+func _on_item_action(action: String, key: String) -> void:
+	var item := inventory.take(key)
+	if item == null:
 		return
+	match action:
+		Items.EAT:
+			_count_item(stats.items_eaten, key)
+			_change_health(item.get_action_value(action))
+			if creature.health == 0:
+				return  # Dying has already saved the world.
 	pause_menu.show_inventory(inventory.get_stacks())
 	# Save now, since the autosave doesn't run while paused.
 	save_world()
+
+# Heal, or do damage if the amount is negative.
+func _change_health(amount: int) -> void:
+	if amount >= 0:
+		var old_health: int = creature.health
+		creature.heal(amount)
+		stats.health_healed += creature.health - old_health
+		return
+	stats.damage_taken += mini(-amount, creature.health)
+	# Close the menu first if this is fatal, so the game over screen can be used.
+	if -amount >= creature.health:
+		resume()
+	creature.take_damage(-amount)
 
 func _on_item_hit(item_id: String) -> void:
 	_count_item(stats.items_hit, item_id)

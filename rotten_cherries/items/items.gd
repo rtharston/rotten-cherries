@@ -6,7 +6,8 @@ const PATH = "res://items/items.cfg"
 const NUMBERS = ["points", "damage"]
 # Things that can be done with a carried item, each optional. The value in
 # items.cfg is a number, and game.gd says what each action does with it.
-const ACTIONS = []
+const EAT = "eat"
+const ACTIONS = [EAT]
 # A state's section can also say what makes a normal item change into it. So far
 # that's only a timer: after_seconds, and vary to make it random.
 const TRIGGER_KEYS = ["after_seconds", "vary"]

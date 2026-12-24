@@ -54,6 +54,13 @@ func _update_sprite_facing() -> void:
 	var mouth_angle := -MOUTH_ANGLE if sprite.flip_v else MOUTH_ANGLE
 	sprite.rotation = facing_direction.angle() - mouth_angle
 
+# Get some health back, up to the most there can be.
+func heal(amount: int) -> void:
+	if amount <= 0 or health == 0:
+		return
+	health = mini(health + amount, MAX_HEALTH)
+	health_changed.emit(health)
+
 func take_damage(amount: int) -> void:
 	if amount <= 0 or health == 0:
 		return
