@@ -7,7 +7,7 @@ const CREATE_WORLD_SCREEN_SCENE = preload("res://ui/create_world_screen.tscn")
 const CHOOSE_WORLD_SCREEN_SCENE = preload("res://ui/choose_world_screen.tscn")
 const GAME_SCENE = preload("res://game/game.tscn")
 const SaveData = preload("res://save_data/save_data.gd")
-const Items = preload("res://collectibles/items.gd")
+const Items = preload("res://items/items.gd")
 
 # Whichever screen is showing right now.
 var current_screen

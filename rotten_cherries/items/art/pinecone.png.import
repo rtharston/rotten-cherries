@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rvtaqhqiilw4"
-path="res://.godot/imported/stone.png-73d8c5ab76affa4b7aa435571e8232dc.ctex"
+uid="uid://dhwxb8lgvbktu"
+path="res://.godot/imported/pinecone.png-0ef1fe57a526b65f457e85c426b96955.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://collectibles/art/stone.png"
-dest_files=["res://.godot/imported/stone.png-73d8c5ab76affa4b7aa435571e8232dc.ctex"]
+source_file="res://items/art/pinecone.png"
+dest_files=["res://.godot/imported/pinecone.png-0ef1fe57a526b65f457e85c426b96955.ctex"]
 
 [params]
 

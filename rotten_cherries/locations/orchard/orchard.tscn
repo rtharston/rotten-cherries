@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bci5oretyhp2u" path="res://locations/orchard/orchard_v0.png" id="2_jpx54"]
 [ext_resource type="PackedScene" path="res://locations/background.tscn" id="background_scene"]
-[ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://collectibles/collectible.tscn" id="collectible_scene"]
+[ext_resource type="PackedScene" uid="uid://cm44i8tgnaryk" path="res://pickups/pickup.tscn" id="pickup_scene"]
 [ext_resource type="Script" uid="uid://fokdaby6ahp3" path="res://locations/orchard/orchard.gd" id="orchard_script"]
 
 [node name="Orchard" type="Node2D" unique_id=1675442152]
@@ -17,7 +17,7 @@ texture = ExtResource("2_jpx54")
 [node name="StartPosition" type="Marker2D" parent="." unique_id=64513081]
 position = Vector2(200, 200)
 
-[node name="Collectibles" type="Node2D" parent="." unique_id=592385603]
+[node name="Pickups" type="Node2D" parent="." unique_id=592385603]
 
-[node name="Collectible" parent="Collectibles" unique_id=1153996403 instance=ExtResource("collectible_scene")]
+[node name="Pickup" parent="Pickups" unique_id=1153996403 instance=ExtResource("pickup_scene")]
 position = Vector2(890, 152)

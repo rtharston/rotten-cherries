@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7vgqom2xx6ar"
-path="res://.godot/imported/cherry.png-7fbe18a34892d1b68d276faa7d8e910c.ctex"
+uid="uid://cn5u8m1la5c2w"
+path="res://.godot/imported/shell.png-5b2fb2df24707f642c577fa6101ae143.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://collectibles/art/cherry.png"
-dest_files=["res://.godot/imported/cherry.png-7fbe18a34892d1b68d276faa7d8e910c.ctex"]
+source_file="res://items/art/shell.png"
+dest_files=["res://.godot/imported/shell.png-5b2fb2df24707f642c577fa6101ae143.ctex"]
 
 [params]
 

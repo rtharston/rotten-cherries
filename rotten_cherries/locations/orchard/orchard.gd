@@ -2,59 +2,59 @@ extends Node2D
 
 # A place the creature can visit. The game uses these things, so every new
 # location needs them too: the item_collected and item_hit signals,
-# get_start_position(), hide_collectibles(), get_collectibles_state() and
-# restore_collectibles().
+# get_start_position(), hide_pickups(), get_pickups_state() and
+# restore_pickups().
 
 signal item_collected(item_id: String, points: int, damage: int)
 # An item was hit by a fireball.
 signal item_hit(item_id: String)
 
-const Items = preload("res://collectibles/items.gd")
+const Items = preload("res://items/items.gd")
 
-# Every collectible inside the Collectibles node works, however many there are.
-@onready var collectibles = $Collectibles
+# Every pickup inside the Pickups node works, however many there are.
+@onready var pickups = $Pickups
 
 func _ready() -> void:
-	for collectible in collectibles.get_children():
-		# bind() adds the collectible as the last argument, so we know which one it was.
-		collectible.collected.connect(_on_collectible_collected.bind(collectible))
-		collectible.hit_by_fireball.connect(_on_collectible_hit_by_fireball.bind(collectible))
-		respawn_collectible(collectible)
+	for pickup in pickups.get_children():
+		# bind() adds the pickup as the last argument, so we know which one it was.
+		pickup.collected.connect(_on_pickup_collected.bind(pickup))
+		pickup.hit_by_fireball.connect(_on_pickup_hit_by_fireball.bind(pickup))
+		respawn_pickup(pickup)
 
 func get_start_position() -> Vector2:
 	return $StartPosition.position
 
-func hide_collectibles() -> void:
-	collectibles.hide()
+func hide_pickups() -> void:
+	pickups.hide()
 
-# What to save about the collectibles, in the same order as the nodes.
-func get_collectibles_state() -> Array:
+# What to save about the pickups, in the same order as the nodes.
+func get_pickups_state() -> Array:
 	var states = []
-	for collectible in collectibles.get_children():
-		states.append(collectible.get_state())
+	for pickup in pickups.get_children():
+		states.append(pickup.get_state())
 	return states
 
-# If there are more collectibles than were saved, the extras stay random.
-func restore_collectibles(states: Array) -> void:
-	for i in mini(states.size(), collectibles.get_child_count()):
-		collectibles.get_child(i).restore_state(states[i])
+# If there are more pickups than were saved, the extras stay random.
+func restore_pickups(states: Array) -> void:
+	for i in mini(states.size(), pickups.get_child_count()):
+		pickups.get_child(i).restore_state(states[i])
 
-# Turn a collectible into a "new" one: a random type, somewhere else on screen.
-func respawn_collectible(collectible) -> void:
+# Turn a pickup into a "new" one: a random item, somewhere else on screen.
+func respawn_pickup(pickup) -> void:
 	# For now every location uses the same odds, from the weights in
-	# items.cfg. A location can pick its own types here later.
-	collectible.set_type(Items.random_id())
-	collectible.randomize_position()
+	# items.cfg. A location can pick its own items here later.
+	pickup.set_new_item(Items.random_id())
+	pickup.randomize_position()
 
-func _on_collectible_collected(points: int, damage: int, collectible) -> void:
-	# Respawning can change the type, so get the ID before that.
-	var item_id = collectible.get_item_id()
+func _on_pickup_collected(points: int, damage: int, pickup) -> void:
+	# Respawning changes the item, so get the ID before that.
+	var item_id = pickup.item.get_stat_id()
 	# Respawn first. If this kills the creature the world is saved right away,
 	# and the item that was just collected shouldn't be in the save.
-	respawn_collectible(collectible)
+	respawn_pickup(pickup)
 	item_collected.emit(item_id, points, damage)
 
-func _on_collectible_hit_by_fireball(collectible) -> void:
-	var item_id = collectible.get_item_id()
-	respawn_collectible(collectible)
+func _on_pickup_hit_by_fireball(pickup) -> void:
+	var item_id = pickup.item.get_stat_id()
+	respawn_pickup(pickup)
 	item_hit.emit(item_id)

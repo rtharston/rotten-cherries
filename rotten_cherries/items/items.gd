@@ -2,17 +2,20 @@ extends RefCounted
 
 # Reads the list of items from items.cfg, which explains what each value means.
 
-const PATH = "res://collectibles/items.cfg"
+const PATH = "res://items/items.cfg"
 const NUMBERS = ["points", "damage", "weight"]
+# An item with these can rot. It has all of them or none.
+const ROTTEN_VALUES = ["rotten_texture", "rotten_points", "rotten_damage"]
 # Used by the code, so items.cfg has to have it.
 const CHERRY_ID = "CHERRY"
-# Stats count rotten cherries under this, so no item can use it.
-const ROTTEN_CHERRY_ID = "ROTTEN_CHERRY"
+# Stats count a rotten item under its ID with this in front, like
+# ROTTEN_CHERRY, so no item's ID can start with it.
+const ROTTEN_PREFIX = "ROTTEN_"
 
 # Each item by its ID, in the file's order. Filled in by load_items().
 static var _items := {}
 
-# The item with this ID, with its texture (loaded), points, damage and weight.
+# The values of the item with this ID, with its pictures loaded.
 static func get_item(id: String) -> Dictionary:
 	_load_if_needed()
 	return _items[id]
@@ -20,6 +23,9 @@ static func get_item(id: String) -> Dictionary:
 static func has_item(id: String) -> bool:
 	_load_if_needed()
 	return _items.has(id)
+
+static func can_rot(id: String) -> bool:
+	return get_item(id).has("rotten_texture")
 
 # Picks an item at random, using each one's weight.
 static func random_id() -> String:
@@ -65,23 +71,31 @@ static func load_items(path := PATH) -> PackedStringArray:
 		var found := PackedStringArray()
 		if valid_id.search(id) == null:
 			found.append("[%s] should only use capital letters, numbers and _." % id)
-		if id == ROTTEN_CHERRY_ID:
-			found.append("[%s] is already used for rotten cherries." % id)
+		if id.begins_with(ROTTEN_PREFIX):
+			found.append("[%s] can't start with %s, which is for rotten items." % [id, ROTTEN_PREFIX])
 		for key in config.get_section_keys(id):
-			if key != "texture" and key not in NUMBERS:
+			if key != "texture" and key not in NUMBERS and key not in ROTTEN_VALUES:
 				found.append("[%s] has an unknown value: %s" % [id, key])
 		var item := {}
-		for key in NUMBERS:
+		var numbers := NUMBERS.duplicate()
+		var textures := ["texture"]
+		var rots := ROTTEN_VALUES.any(func(key): return config.has_section_key(id, key))
+		# The game makes rotten cherries, so cherries have to be able to rot.
+		if rots or id == CHERRY_ID:
+			numbers += ["rotten_points", "rotten_damage"]
+			textures.append("rotten_texture")
+		for key in numbers:
 			var value = config.get_value(id, key, -1)
 			if value is int and value >= 0:
 				item[key] = value
 			else:
 				found.append("[%s] needs %s to be a whole number, 0 or more." % [id, key])
-		var texture_path = config.get_value(id, "texture", "")
-		if texture_path is String and ResourceLoader.exists(texture_path, "Texture2D"):
-			item.texture = load(texture_path)
-		else:
-			found.append("[%s] needs texture to be the path of a picture." % id)
+		for key in textures:
+			var texture_path = config.get_value(id, key, "")
+			if texture_path is String and ResourceLoader.exists(texture_path, "Texture2D"):
+				item[key] = load(texture_path)
+			else:
+				found.append("[%s] needs %s to be the path of a picture." % [id, key])
 
 		if found.is_empty():
 			_items[id] = item

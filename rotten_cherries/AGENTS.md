@@ -2,13 +2,24 @@
 
 A Godot 4.7 game, written in GDScript.
 
-## Items
+## Items and pickups
 
-Items are listed in `collectibles/items.cfg`, which explains each value.
-`collectibles/items.gd` reads it, and `main.gd` checks it on startup, showing any
+- An **item** (`items/item.gd`) is one particular thing: its ID and what has
+  happened to it, like being rotten. Use it wherever an item is held.
+- A **pickup** (`pickups/pickup.gd`) is an item lying in the world. It holds an
+  item and adds what only matters there, like position and collision.
+
+Not every item has to be a pickup, and things that can't be collected, like
+enemies, are neither.
+
+Each kind of item is listed in `items/items.cfg`, which explains each value.
+`items/items.gd` reads it, and `main.gd` checks it on startup, showing any
 problems instead of the game. Change the check when you add a value.
 
-Exported builds only include the file because it's in `include_filter` in
+A change to the same thing, like rotting, is a state on the item. Something made
+into something else, like a plank from a stick, is a new item with its own ID.
+
+Exported builds only include `items.cfg` because it's in `include_filter` in
 `export_presets.cfg`. New export presets and new config files need it too.
 
 ## Track every new action
@@ -23,8 +34,8 @@ stat yet, because what isn't counted at the time can't be recovered later.
    `items_collected`.
 2. Change it where the action happens. Locations and the creature don't touch
    `stats`: they emit a signal, and `game.gd` does the counting.
-3. Count items by `get_item_id()`, so rotten cherries stay separate from good
-   ones. For a per-item count, use `_count_item()`.
+3. Count items by `Item.get_stat_id()`, so rotten items stay separate from
+   good ones. For a per-item count, use `_count_item()`.
 4. If the action can kill the creature, count it before applying the damage,
    because dying saves the world right away.
 
@@ -51,7 +62,8 @@ it survives a world being deleted.
 ### State and stats
 
 - **State** (`state.dat`) is how the world is now: score, health, creature
-  position and collectibles. Anything needed to resume goes here, including
+  position and pickups (saved as `collectibles`). Anything needed to resume goes
+  here, including
   things like an inventory.
 - **Stats** (`world.cfg`) are totals over the life of the world. They only go
   up, so don't use one to hold something that can be spent or removed.
@@ -78,10 +90,11 @@ can't be played again.
 - Renaming a stat or a state key loses what was saved under the old name.
 - Items are saved and counted by their ID, the `[SECTION]` name in `items.cfg`.
   Never change or reuse an ID. Names shown to the player can change. A saved ID
-  that no item has loads as a cherry.
+  that no item has loads as a cherry. Rotten items are counted in stats as
+  `ROTTEN_` and the ID, so keep that prefix.
 - A new item needs a new ID. Anything else that saves items, like an inventory,
   should save their IDs too.
-- Collectibles are saved as a list and restored in node order.
+- Pickups are saved as a list and restored in node order.
 - `WORLD_VERSION` is written when a world is created, but nothing reads it yet.
   If a change makes old saves unreadable, raise it and handle the old version
   when loading.

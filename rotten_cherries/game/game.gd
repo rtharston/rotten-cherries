@@ -117,7 +117,8 @@ func save_world() -> void:
 		score = score,
 		health = creature.health,
 		creature_position = creature.position,
-		collectibles = location.get_collectibles_state(),
+		# Saved under this name since before they were called pickups.
+		collectibles = location.get_pickups_state(),
 	})
 	SaveData.save_world_stats(world_id, stats)
 	SaveData.record_score(score)
@@ -128,7 +129,7 @@ func load_world() -> void:
 	var state = SaveData.load_world_state(world_id)
 	score = state.get("score", score)
 	creature.health = state.get("health", creature.health)
-	location.restore_collectibles(state.get("collectibles", []))
+	location.restore_pickups(state.get("collectibles", []))
 	stats.merge(SaveData.load_world_stats(world_id), true)
 	if state.is_empty():
 		# Save a new world right away, so its items are the same next time.
@@ -181,4 +182,4 @@ func _on_creature_died() -> void:
 	game_over_screen.show_score(score, SaveData.load_high_score())
 	game_over_screen.show()
 	clear_fireballs()
-	location.hide_collectibles()
+	location.hide_pickups()

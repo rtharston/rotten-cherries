@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbag2aa01napq"
-path="res://.godot/imported/rotten_cherry.png-7b81d63b04d0de9cbac317b03ef59d8c.ctex"
+uid="uid://rvtaqhqiilw4"
+path="res://.godot/imported/stone.png-fd1225ded16f7fbd2eb358895e44f45e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://collectibles/art/rotten_cherry.png"
-dest_files=["res://.godot/imported/rotten_cherry.png-7b81d63b04d0de9cbac317b03ef59d8c.ctex"]
+source_file="res://items/art/stone.png"
+dest_files=["res://.godot/imported/stone.png-fd1225ded16f7fbd2eb358895e44f45e.ctex"]
 
 [params]
 

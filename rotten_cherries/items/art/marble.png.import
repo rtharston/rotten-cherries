@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cn5u8m1la5c2w"
-path="res://.godot/imported/shell.png-9ae37f359458ebb2262c3ba7ebaf223b.ctex"
+uid="uid://cc752fx1a7y0"
+path="res://.godot/imported/marble.png-5ec436a4651b939b9962e55832fa6a2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://collectibles/art/shell.png"
-dest_files=["res://.godot/imported/shell.png-9ae37f359458ebb2262c3ba7ebaf223b.ctex"]
+source_file="res://items/art/marble.png"
+dest_files=["res://.godot/imported/marble.png-5ec436a4651b939b9962e55832fa6a2d.ctex"]
 
 [params]
 

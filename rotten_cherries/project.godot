@@ -60,7 +60,7 @@ pause={
 [layer_names]
 
 2d_physics/layer_1="creature"
-2d_physics/layer_2="collectibles"
+2d_physics/layer_2="pickups"
 2d_physics/layer_3="fireballs"
 
 [physics]
