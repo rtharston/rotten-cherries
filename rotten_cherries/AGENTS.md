@@ -2,6 +2,15 @@
 
 A Godot 4.7 game, written in GDScript.
 
+## Items
+
+Items are listed in `collectibles/items.cfg`, which explains each value.
+`collectibles/items.gd` reads it, and `main.gd` checks it on startup, showing any
+problems instead of the game. Change the check when you add a value.
+
+Exported builds only include the file because it's in `include_filter` in
+`export_presets.cfg`. New export presets and new config files need it too.
+
 ## Track every new action
 
 When you add something the player can do, or something that can happen to them
@@ -67,9 +76,9 @@ can't be played again.
 - A save can be missing anything added after it was made, so give every value a
   default when loading it.
 - Renaming a stat or a state key loses what was saved under the old name.
-- Items are saved and counted by the `id` in `Collectible.ITEMS`. Never change or
-  reuse an ID. Type names and names shown to the player can change. A saved ID
-  that no type has loads as a cherry.
+- Items are saved and counted by their ID, the `[SECTION]` name in `items.cfg`.
+  Never change or reuse an ID. Names shown to the player can change. A saved ID
+  that no item has loads as a cherry.
 - A new item needs a new ID. Anything else that saves items, like an inventory,
   should save their IDs too.
 - Collectibles are saved as a list and restored in node order.

@@ -7,12 +7,28 @@ const CREATE_WORLD_SCREEN_SCENE = preload("res://ui/create_world_screen.tscn")
 const CHOOSE_WORLD_SCREEN_SCENE = preload("res://ui/choose_world_screen.tscn")
 const GAME_SCENE = preload("res://game/game.tscn")
 const SaveData = preload("res://save_data/save_data.gd")
+const Items = preload("res://collectibles/items.gd")
 
 # Whichever screen is showing right now.
 var current_screen
 
 func _ready() -> void:
-	show_start_screen()
+	var problems = Items.load_items()
+	if problems.is_empty():
+		show_start_screen()
+	else:
+		show_problems(problems)
+
+# Stop here rather than play with missing items, which would change the items in
+# saved worlds.
+func show_problems(problems: PackedStringArray) -> void:
+	for problem in problems:
+		push_error(problem)
+	var label := Label.new()
+	label.text = "Please fix items.cfg:\n\n" + "\n".join(problems)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 20)
 
 func show_start_screen() -> void:
 	var start_screen = START_SCREEN_SCENE.instantiate()

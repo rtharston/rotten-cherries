@@ -9,7 +9,7 @@ signal item_collected(item_id: String, points: int, damage: int)
 # An item was hit by a fireball.
 signal item_hit(item_id: String)
 
-const Collectible = preload("res://collectibles/collectible.gd")
+const Items = preload("res://collectibles/items.gd")
 
 # Every collectible inside the Collectibles node works, however many there are.
 @onready var collectibles = $Collectibles
@@ -42,8 +42,8 @@ func restore_collectibles(states: Array) -> void:
 # Turn a collectible into a "new" one: a random type, somewhere else on screen.
 func respawn_collectible(collectible) -> void:
 	# For now every location uses the same odds, from the weights in
-	# collectible.gd. A location can pick its own types here later.
-	collectible.set_type(Collectible.random_type())
+	# items.cfg. A location can pick its own types here later.
+	collectible.set_type(Items.random_id())
 	collectible.randomize_position()
 
 func _on_collectible_collected(points: int, damage: int, collectible) -> void:
