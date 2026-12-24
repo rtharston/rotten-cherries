@@ -37,7 +37,7 @@ func _make_label(text: String) -> Label:
 	return label
 
 func show_world_name(world_name: String) -> void:
-	$Center/Columns/Items/WorldName.text = world_name
+	$WorldName.text = world_name
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

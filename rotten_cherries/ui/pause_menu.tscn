@@ -17,10 +17,24 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.8)
 
+[node name="WorldName" type="Label" parent="." unique_id=1552841134]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = 24.0
+offset_right = -30.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme = ExtResource("theme")
+text = "World name"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
 [node name="Center" type="CenterContainer" parent="." unique_id=879613779]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 112.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
@@ -51,17 +65,6 @@ theme_override_constants/separation = 8
 [node name="Items" type="VBoxContainer" parent="Center/Columns" unique_id=417135293]
 layout_mode = 2
 theme_override_constants/separation = 24
-
-[node name="Title" type="Label" parent="Center/Columns/Items" unique_id=1894665196]
-layout_mode = 2
-text = "Paused"
-horizontal_alignment = 1
-
-[node name="WorldName" type="Label" parent="Center/Columns/Items" unique_id=1552841134]
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "World name"
-horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="Center/Columns/Items" unique_id=1495390027]
 custom_minimum_size = Vector2(278, 120)
