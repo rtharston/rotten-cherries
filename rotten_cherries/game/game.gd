@@ -29,7 +29,7 @@ var score = 0:
 # starting value here and change it when something happens. It's saved and
 # loaded along with the rest.
 var stats = {
-	items_collected = {},  # How many of each item, by name.
+	items_collected = {},  # How many of each item, by ID.
 	items_hit = {},  # The same, for items hit by fireballs.
 	fireballs_fired = 0,
 	damage_taken = 0,
@@ -141,20 +141,20 @@ func clear_fireballs() -> void:
 	for fireball in fireballs.get_children():
 		fireball.queue_free()
 
-func _on_item_collected(item_name: String, points: int, damage: int) -> void:
+func _on_item_collected(item_id: String, points: int, damage: int) -> void:
 	if creature.health == 0:
 		return
 	score += points
 	# Count these before the damage, because dying saves the world.
-	_count_item(stats.items_collected, item_name)
+	_count_item(stats.items_collected, item_id)
 	stats.damage_taken += mini(damage, creature.health)
 	creature.take_damage(damage)
 
-func _on_item_hit(item_name: String) -> void:
-	_count_item(stats.items_hit, item_name)
+func _on_item_hit(item_id: String) -> void:
+	_count_item(stats.items_hit, item_id)
 
-func _count_item(counts: Dictionary, item_name: String) -> void:
-	counts[item_name] = counts.get(item_name, 0) + 1
+func _count_item(counts: Dictionary, item_id: String) -> void:
+	counts[item_id] = counts.get(item_id, 0) + 1
 
 func _on_creature_moved(distance: float) -> void:
 	stats.distance_traveled += distance

@@ -10,19 +10,25 @@ signal hit_by_fireball
 enum Type { CHERRY, STICK, STONE, PINECONE, ACORN, SHELL, MARBLE }
 
 # Everything about each type, from most to least common.
+#   id: what saves and stats call this type. Never change or reuse one, or old
+#     saves will lose track of the item. The Type name, and any name shown to
+#     the player, can change freely.
 #   points: added to the score when collected.
 #   damage: taken from the creature's health when collected.
 #   weight: how likely this type is to show up, compared with the others.
 #     A type with weight 20 shows up twice as often as one with weight 10.
 const ITEMS = {
-	Type.CHERRY:   { texture = preload("res://collectibles/art/cherry.png"),   points = 1,  damage = 0, weight = 40 },
-	Type.STICK:    { texture = preload("res://collectibles/art/stick.png"),    points = 2,  damage = 0, weight = 20 },
-	Type.STONE:    { texture = preload("res://collectibles/art/stone.png"),    points = 3,  damage = 0, weight = 15 },
-	Type.PINECONE: { texture = preload("res://collectibles/art/pinecone.png"), points = 0,  damage = 1, weight = 10 },
-	Type.ACORN:    { texture = preload("res://collectibles/art/acorn.png"),    points = 5,  damage = 0, weight = 8 },
-	Type.SHELL:    { texture = preload("res://collectibles/art/shell.png"),    points = 8,  damage = 0, weight = 5 },
-	Type.MARBLE:   { texture = preload("res://collectibles/art/marble.png"),   points = 13, damage = 0, weight = 2 },
+	Type.CHERRY:   { id = "CHERRY",   texture = preload("res://collectibles/art/cherry.png"),   points = 1,  damage = 0, weight = 40 },
+	Type.STICK:    { id = "STICK",    texture = preload("res://collectibles/art/stick.png"),    points = 2,  damage = 0, weight = 20 },
+	Type.STONE:    { id = "STONE",    texture = preload("res://collectibles/art/stone.png"),    points = 3,  damage = 0, weight = 15 },
+	Type.PINECONE: { id = "PINECONE", texture = preload("res://collectibles/art/pinecone.png"), points = 0,  damage = 1, weight = 10 },
+	Type.ACORN:    { id = "ACORN",    texture = preload("res://collectibles/art/acorn.png"),    points = 5,  damage = 0, weight = 8 },
+	Type.SHELL:    { id = "SHELL",    texture = preload("res://collectibles/art/shell.png"),    points = 8,  damage = 0, weight = 5 },
+	Type.MARBLE:   { id = "MARBLE",   texture = preload("res://collectibles/art/marble.png"),   points = 13, damage = 0, weight = 2 },
 }
+# A rotten cherry is saved as a cherry that's rotten, but stats count it under
+# its own ID.
+const ROTTEN_CHERRY_ID = "ROTTEN_CHERRY"
 const ROTTEN_CHERRY_TEXTURE = preload("res://collectibles/art/rotten_cherry.png")
 
 # The drawings are all different sizes, so each one is scaled to fit in a
@@ -51,6 +57,14 @@ static func random_type() -> Type:
 			return item_type
 	return Type.CHERRY  # Only reached if ITEMS is empty.
 
+# The type with this ID. An ID that no type has, like one from a removed item,
+# gives a cherry.
+static func type_from_id(id: String) -> Type:
+	for item_type in ITEMS:
+		if ITEMS[item_type].id == id:
+			return item_type
+	return Type.CHERRY
+
 func _ready() -> void:
 	# The collision mask in collectible.tscn only lets the creature (a body)
 	# and fireballs (areas) trigger these.
@@ -70,15 +84,16 @@ func randomize_position() -> void:
 	position = screen_size * Vector2(randf(), randf())
 
 # What this counts as in the stats. Rotten cherries are counted separately.
-func get_item_name() -> String:
-	return "ROTTEN_CHERRY" if is_rotten else Type.find_key(type)
+func get_item_id() -> String:
+	return ROTTEN_CHERRY_ID if is_rotten else ITEMS[type].id
 
-# Types are saved by name, so old saves still work if the list is reordered.
+# Types are saved by ID, so old saves still work if a type is renamed or the list
+# is reordered.
 func get_state() -> Dictionary:
-	return { type = Type.find_key(type), is_rotten = is_rotten, position = position }
+	return { type = ITEMS[type].id, is_rotten = is_rotten, position = position }
 
 func restore_state(state: Dictionary) -> void:
-	type = Type.get(state.type, Type.CHERRY)
+	type = type_from_id(state.type)
 	is_rotten = state.is_rotten
 	# The screen may be smaller than when this was saved, so keep it reachable.
 	position = state.position.clamp(Vector2.ZERO, screen_size)

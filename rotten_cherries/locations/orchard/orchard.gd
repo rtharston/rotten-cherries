@@ -5,9 +5,9 @@ extends Node2D
 # get_start_position(), hide_collectibles(), get_collectibles_state() and
 # restore_collectibles().
 
-signal item_collected(item_name: String, points: int, damage: int)
+signal item_collected(item_id: String, points: int, damage: int)
 # An item was hit by a fireball.
-signal item_hit(item_name: String)
+signal item_hit(item_id: String)
 
 const Collectible = preload("res://collectibles/collectible.gd")
 
@@ -47,14 +47,14 @@ func respawn_collectible(collectible) -> void:
 	collectible.randomize_position()
 
 func _on_collectible_collected(points: int, damage: int, collectible) -> void:
-	# Respawning can change the type, so get the name before that.
-	var item_name = collectible.get_item_name()
+	# Respawning can change the type, so get the ID before that.
+	var item_id = collectible.get_item_id()
 	# Respawn first. If this kills the creature the world is saved right away,
 	# and the item that was just collected shouldn't be in the save.
 	respawn_collectible(collectible)
-	item_collected.emit(item_name, points, damage)
+	item_collected.emit(item_id, points, damage)
 
 func _on_collectible_hit_by_fireball(collectible) -> void:
-	var item_name = collectible.get_item_name()
+	var item_id = collectible.get_item_id()
 	respawn_collectible(collectible)
-	item_hit.emit(item_name)
+	item_hit.emit(item_id)

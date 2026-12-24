@@ -14,13 +14,13 @@ stat yet, because what isn't counted at the time can't be recovered later.
    `items_collected`.
 2. Change it where the action happens. Locations and the creature don't touch
    `stats`: they emit a signal, and `game.gd` does the counting.
-3. Count items by `get_item_name()`, so rotten cherries stay separate from good
+3. Count items by `get_item_id()`, so rotten cherries stay separate from good
    ones. For a per-item count, use `_count_item()`.
 4. If the action can kill the creature, count it before applying the damage,
    because dying saves the world right away.
 
 For example, eating an item would add `items_eaten = {}` to `stats`, then call
-`_count_item(stats.items_eaten, item_name)`.
+`_count_item(stats.items_eaten, item_id)`.
 
 Saving and loading need no extra code: everything in `stats` is included.
 
@@ -67,8 +67,11 @@ can't be played again.
 - A save can be missing anything added after it was made, so give every value a
   default when loading it.
 - Renaming a stat or a state key loses what was saved under the old name.
-- Item types are saved by name, not number. Renaming a type in `Collectible.Type`
-  turns saved items of that type into cherries.
+- Items are saved and counted by the `id` in `Collectible.ITEMS`. Never change or
+  reuse an ID. Type names and names shown to the player can change. A saved ID
+  that no type has loads as a cherry.
+- A new item needs a new ID. Anything else that saves items, like an inventory,
+  should save their IDs too.
 - Collectibles are saved as a list and restored in node order.
 - `WORLD_VERSION` is written when a world is created, but nothing reads it yet.
   If a change makes old saves unreadable, raise it and handle the old version
