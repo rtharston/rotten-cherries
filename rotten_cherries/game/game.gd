@@ -37,7 +37,7 @@ var stats = {
 	items_collected = {},  # How many of each item, by ID.
 	items_hit = {},  # The same, for items hit by fireballs.
 	items_changed = {},  # Changed state while carried, by what they became.
-	items_eaten = {},  # How many of each item, by ID.
+	items_used = {},  # By item and action, like "CHERRY.eat".
 	health_healed = 0,
 	fireballs_fired = 0,
 	damage_taken = 0,
@@ -175,28 +175,41 @@ func _on_item_action(action: String, key: String) -> void:
 	var item := inventory.take(key)
 	if item == null:
 		return
-	match action:
-		Items.EAT:
-			_count_item(stats.items_eaten, key)
-			_change_health(item.get_action_value(action))
+	_count_item(stats.items_used, key + Items.ACTION_SEPARATOR + action)
+	var effects: Dictionary = item.get_action(action).effects
+	for effect in Items.EFFECTS:
+		if effects.has(effect):
+			_apply_effect(effect, effects[effect])
 			if creature.health == 0:
 				return  # Dying has already saved the world.
 	pause_menu.show_inventory(inventory.get_stacks())
 	# Save now, since the autosave doesn't run while paused.
 	save_world()
 
-# Heal, or do damage if the amount is negative.
-func _change_health(amount: int) -> void:
-	if amount >= 0:
-		var old_health: int = creature.health
-		creature.heal(amount)
-		stats.health_healed += creature.health - old_health
-		return
-	stats.damage_taken += mini(-amount, creature.health)
+func _apply_effect(effect: String, amount: int) -> void:
+	match effect:
+		Items.HEAL:
+			_heal(amount)
+		Items.NOURISH:
+			_nourish(amount)
+		Items.DAMAGE:
+			_hurt(amount)
+
+func _heal(amount: int) -> void:
+	var old_health: int = creature.health
+	creature.heal(amount)
+	stats.health_healed += creature.health - old_health
+
+# TODO: Fill the creature's hunger instead, once there's a hunger system.
+func _nourish(amount: int) -> void:
+	_heal(amount)
+
+func _hurt(amount: int) -> void:
+	stats.damage_taken += mini(amount, creature.health)
 	# Close the menu first if this is fatal, so the game over screen can be used.
-	if -amount >= creature.health:
+	if amount >= creature.health:
 		resume()
-	creature.take_damage(-amount)
+	creature.take_damage(amount)
 
 func _on_item_hit(item_id: String) -> void:
 	_count_item(stats.items_hit, item_id)

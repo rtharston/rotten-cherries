@@ -84,7 +84,7 @@ func _show_actions(item) -> void:
 		return
 	for action in item.get_actions():
 		var button := Button.new()
-		button.text = action.capitalize()
+		button.text = item.get_action(action).title
 		button.custom_minimum_size = Vector2(200, 80)
 		button.pressed.connect(action_pressed.emit.bind(action, selected_key))
 		actions.add_child(button)

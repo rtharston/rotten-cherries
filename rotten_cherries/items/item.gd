@@ -51,13 +51,13 @@ func get_points() -> int:
 func get_damage() -> int:
 	return Items.get_values(id, state).damage
 
-# The actions from Items.ACTIONS that this item has.
+# The names of the actions this item has, like "eat".
 func get_actions() -> Array:
-	var values := Items.get_values(id, state)
-	return Items.ACTIONS.filter(func(action): return values.has(action))
+	return Items.get_values(id, state).actions.keys()
 
-func get_action_value(action: String) -> int:
-	return Items.get_values(id, state)[action]
+# The title and effects of one of its actions.
+func get_action(action: String) -> Dictionary:
+	return Items.get_values(id, state).actions[action]
 
 # How close it is to changing state: 0 is not at all, or it never will.
 func get_change_progress() -> float:

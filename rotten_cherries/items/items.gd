@@ -4,10 +4,14 @@ extends RefCounted
 
 const PATH = "res://items/items.cfg"
 const NUMBERS = ["points", "damage"]
-# Things that can be done with a carried item, each optional. The value in
-# items.cfg is a number, and game.gd says what each action does with it.
-const EAT = "eat"
-const ACTIONS = [EAT]
+# What an action can be made of. Each effect in an action's section has a whole
+# number, and game.gd says what it does with it. They happen in this order.
+const HEAL = "heal"
+const NOURISH = "nourish"
+const DAMAGE = "damage"
+const EFFECTS = [HEAL, NOURISH, DAMAGE]
+# Goes before an action's name, as in [CHERRY.eat].
+const ACTION_SEPARATOR = "."
 # A state's section can also say what makes a normal item change into it. So far
 # that's only a timer: after_seconds, and vary to make it random.
 const TRIGGER_KEYS = ["after_seconds", "vary"]
@@ -85,12 +89,14 @@ static func load_items(path := PATH) -> PackedStringArray:
 		problems.append("%s is missing or can't be read. Check for a missing quote or bracket." % path)
 		return problems
 
-	section_names(text, problems)  # Reports any that are there twice.
+	var names := section_names(text, problems)
 
 	var valid_id := RegEx.create_from_string("^[A-Z0-9_]+$")
 	var total_weight := 0
 	var state_sections := PackedStringArray()
 	for id in config.get_sections():
+		if id.contains(ACTION_SEPARATOR):
+			continue  # Read last, from names.
 		if id.contains(SEPARATOR):
 			state_sections.append(id)  # Read once all the items are known.
 			continue
@@ -118,6 +124,10 @@ static func load_items(path := PATH) -> PackedStringArray:
 			_items[id].states[state] = values
 		problems.append_array(found)
 
+	for section in names:
+		if section.contains(ACTION_SEPARATOR):
+			_read_action(config, section, problems)
+
 	# An unknown rotten item loads as a rotten cherry, so both of these are needed.
 	if not _items.has(CHERRY_ID) or not _items[CHERRY_ID].states.has(ROTTEN):
 		problems.append("There has to be a working [%s] and [%s]." % [CHERRY_ID, key_for(CHERRY_ID, ROTTEN)])
@@ -138,6 +148,39 @@ static func section_names(text: String, problems: PackedStringArray) -> PackedSt
 			else:
 				names.append(section)
 	return names
+
+# Adds an action, like [CHERRY.eat], to the item and state it belongs to. The
+# section may be empty, which ConfigFile leaves out, so that's checked too.
+static func _read_action(config: ConfigFile, section: String, problems: PackedStringArray) -> void:
+	var target := section.get_slice(ACTION_SEPARATOR, 0)
+	var action := section.substr(target.length() + 1)
+	var id := target.get_slice(SEPARATOR, 0)
+	var state := target.substr(id.length() + 1)
+	var found := PackedStringArray()
+	if not _items.has(id) or not _items[id].states.has(state):
+		found.append("[%s] has no working [%s] to go with it." % [section, target])
+	if RegEx.create_from_string("^[a-z0-9_]+$").search(action) == null:
+		found.append("[%s] needs an action name in small letters, numbers and _." % section)
+	var keys := config.get_section_keys(section) if config.has_section(section) else PackedStringArray()
+	var title = _default_name(action)
+	var effects := {}
+	for key in keys:
+		var value = config.get_value(section, key)
+		if key == "title":
+			title = value
+		elif key not in EFFECTS:
+			found.append("[%s] has an unknown value: %s. Effects are: %s" % [section, key, ", ".join(EFFECTS)])
+		elif value is int and value >= 0:
+			effects[key] = value
+		else:
+			found.append("[%s] needs %s to be a whole number, 0 or more." % [section, key])
+	if not (title is String and title != ""):
+		found.append("[%s] needs title to be text in quotes, or to be left out." % section)
+	if effects.is_empty():
+		found.append("[%s] needs at least one effect: %s" % [section, ", ".join(EFFECTS)])
+	if found.is_empty():
+		_items[id].states[state].actions[action] = { title = title, effects = effects }
+	problems.append_array(found)
 
 # Adds a state's timer to values, if it has one.
 static func _read_trigger(config: ConfigFile, section: String, values: Dictionary, found: PackedStringArray) -> void:
@@ -169,22 +212,15 @@ static func _default_name(section: String) -> String:
 static func _read_values(config: ConfigFile, section: String, extra_numbers: Array, found: PackedStringArray, other_keys := []) -> Dictionary:
 	var numbers := NUMBERS + extra_numbers
 	for key in config.get_section_keys(section):
-		if key != "name" and key != "texture" and key not in numbers and key not in ACTIONS and key not in other_keys:
+		if key != "name" and key != "texture" and key not in numbers and key not in other_keys:
 			found.append("[%s] has an unknown value: %s" % [section, key])
-	var values := {}
+	var values := { actions = {} }
 	for key in numbers:
 		var value = config.get_value(section, key, -1)
 		if value is int and value >= 0:
 			values[key] = value
 		else:
 			found.append("[%s] needs %s to be a whole number, 0 or more." % [section, key])
-	for action in ACTIONS:
-		if config.has_section_key(section, action):
-			var value = config.get_value(section, action)
-			if value is int:
-				values[action] = value
-			else:
-				found.append("[%s] needs %s to be a whole number." % [section, action])
 	var display_name = config.get_value(section, "name", _default_name(section))
 	if display_name is String and display_name != "":
 		values.name = display_name
