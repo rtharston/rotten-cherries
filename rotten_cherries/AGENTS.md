@@ -1,0 +1,82 @@
+# Rotten Cherries
+
+A Godot 4.7 game, written in GDScript.
+
+## Track every new action
+
+When you add something the player can do, or something that can happen to them
+(use, eat, place or craft an item, travel to an area, be hit by an enemy), count
+it in the world's stats in the same change. Do this even if nothing shows the
+stat yet, because what isn't counted at the time can't be recovered later.
+
+1. Add the stat, with its starting value, to `stats` in `game/game.gd`. Use a
+   number for a single total, or a dictionary for a count per item, like
+   `items_collected`.
+2. Change it where the action happens. Locations and the creature don't touch
+   `stats`: they emit a signal, and `game.gd` does the counting.
+3. Count items by `get_item_name()`, so rotten cherries stay separate from good
+   ones. For a per-item count, use `_count_item()`.
+4. If the action can kill the creature, count it before applying the damage,
+   because dying saves the world right away.
+
+For example, eating an item would add `items_eaten = {}` to `stats`, then call
+`_count_item(stats.items_eaten, item_name)`.
+
+Saving and loading need no extra code: everything in `stats` is included.
+
+## How worlds are saved
+
+`save_data/save_data.gd` does all the reading and writing. Add new file access
+there rather than in game or UI scripts.
+
+| File | Holds |
+| --- | --- |
+| `user://high_score.cfg` | The best score from any world |
+| `user://settings.cfg` | Which world was loaded most recently |
+| `user://worlds/<id>/world.cfg` | Name, version, created, last played, whether it's dead, and stats |
+| `user://worlds/<id>/state.dat` | How things were when the world was last played |
+
+The folder name is the world's ID. The high score is kept outside the worlds, so
+it survives a world being deleted.
+
+### State and stats
+
+- **State** (`state.dat`) is how the world is now: score, health, creature
+  position and collectibles. Anything needed to resume goes here, including
+  things like an inventory.
+- **Stats** (`world.cfg`) are totals over the life of the world. They only go
+  up, so don't use one to hold something that can be spent or removed.
+
+`save_world()` and `load_world()` in `game/game.gd` decide what goes in the
+state. To save something new, add it to both. The creature's position is the
+exception: it's loaded in `_enter_tree()`, so it's in place before physics runs.
+
+### When it saves
+
+Every 30 seconds, when pausing, when leaving the world, when the window closes,
+on Android's back button, when the app goes to the background, when the creature
+dies, and right after a new world is first loaded.
+
+A frozen world (the one shown behind the start screen) never saves.
+
+When the creature dies, the world is marked dead. Its files are kept, but it
+can't be played again.
+
+### Keeping old saves working
+
+- A save can be missing anything added after it was made, so give every value a
+  default when loading it.
+- Renaming a stat or a state key loses what was saved under the old name.
+- Item types are saved by name, not number. Renaming a type in `Collectible.Type`
+  turns saved items of that type into cherries.
+- Collectibles are saved as a list and restored in node order.
+- `WORLD_VERSION` is written when a world is created, but nothing reads it yet.
+  If a change makes old saves unreadable, raise it and handle the old version
+  when loading.
+
+### Writing safely
+
+Files are written under a `.tmp` name and then renamed over the old one, so an
+interrupted save leaves the last good one in place. Use `_save_config()` for
+config files. `world.cfg` holds several things written at different times, so
+load it before changing it.
