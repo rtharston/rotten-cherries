@@ -48,13 +48,13 @@ func respawn_pickup(pickup) -> void:
 
 func _on_pickup_collected(points: int, damage: int, pickup) -> void:
 	# Respawning changes the item, so get the ID before that.
-	var item_id = pickup.item.get_stat_id()
+	var item_id = pickup.item.get_key()
 	# Respawn first. If this kills the creature the world is saved right away,
 	# and the item that was just collected shouldn't be in the save.
 	respawn_pickup(pickup)
 	item_collected.emit(item_id, points, damage)
 
 func _on_pickup_hit_by_fireball(pickup) -> void:
-	var item_id = pickup.item.get_stat_id()
+	var item_id = pickup.item.get_key()
 	respawn_pickup(pickup)
 	item_hit.emit(item_id)

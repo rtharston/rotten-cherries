@@ -7,32 +7,32 @@ extends RefCounted
 const Items = preload("res://items/items.gd")
 
 var id: String  # An ID from items.cfg.
-var is_rotten: bool  # Like a rotten cherry. Only some items can rot.
+# "" when normal, or one of Items.STATES, like a rotten cherry's "ROTTEN".
+var state: String
 
-# An ID that no item has, like one from a removed item, gives a cherry.
-func _init(item_id := Items.CHERRY_ID, rotten := false) -> void:
+# An ID that no item has, like one from a removed item, gives a cherry. A state
+# the item doesn't have gives its normal one. The state is checked after the ID,
+# so an unknown rotten food becomes a rotten cherry, on purpose.
+func _init(item_id := Items.CHERRY_ID, item_state := "") -> void:
 	id = item_id if Items.has_item(item_id) else Items.CHERRY_ID
-	is_rotten = rotten and Items.can_rot(id)
+	state = item_state if Items.has_state(id, item_state) else ""
 
 func get_texture() -> Texture2D:
-	var item := Items.get_item(id)
-	return item.rotten_texture if is_rotten else item.texture
+	return Items.get_values(id, state).texture
 
 func get_points() -> int:
-	var item := Items.get_item(id)
-	return item.rotten_points if is_rotten else item.points
+	return Items.get_values(id, state).points
 
 func get_damage() -> int:
-	var item := Items.get_item(id)
-	return item.rotten_damage if is_rotten else item.damage
+	return Items.get_values(id, state).damage
 
-# What this counts as in the stats. Rotten items are counted separately.
-func get_stat_id() -> String:
-	return Items.ROTTEN_PREFIX + id if is_rotten else id
+# Like CHERRY or CHERRY:ROTTEN. Stats count items by this.
+func get_key() -> String:
+	return Items.key_for(id, state)
 
-# The names "type" and "is_rotten" are what existing saves use.
-func get_state() -> Dictionary:
-	return { type = id, is_rotten = is_rotten }
+# What to save. The ID is saved as "type", which is what existing saves use.
+func to_save() -> Dictionary:
+	return { type = id, state = state }
 
-static func from_state(state: Dictionary) -> RefCounted:
-	return new(state.type, state.is_rotten)
+static func from_save(saved: Dictionary) -> RefCounted:
+	return new(saved.type, saved.get("state", ""))

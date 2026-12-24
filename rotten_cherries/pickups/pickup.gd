@@ -34,19 +34,19 @@ func _ready() -> void:
 func set_new_item(id: String) -> void:
 	# Only cherries can be found already rotten.
 	var is_rotten := id == Items.CHERRY_ID and randi_range(1, 10) > good_cherries_out_of_10
-	item = Item.new(id, is_rotten)
+	item = Item.new(id, Items.ROTTEN if is_rotten else "")
 	_update_texture()
 
 func randomize_position() -> void:
 	position = screen_size * Vector2(randf(), randf())
 
 func get_state() -> Dictionary:
-	var state := item.get_state()
+	var state := item.to_save()
 	state.position = position
 	return state
 
 func restore_state(state: Dictionary) -> void:
-	item = Item.from_state(state)
+	item = Item.from_save(state)
 	# The screen may be smaller than when this was saved, so keep it reachable.
 	position = state.position.clamp(Vector2.ZERO, screen_size)
 	_update_texture()
